@@ -37,16 +37,13 @@ html{-webkit-text-size-adjust:100%}
 body{
   margin:0; font-family:Nunito,system-ui,-apple-system,"Segoe UI",sans-serif; font-size:17px; line-height:1.5; color:var(--ink);
   background-color:var(--night); min-height:100vh;
+  /* Glow behind the header. Every colour here is solid on purpose: some phone screenshot and
+     print paths drop transparency from gradients. The last stop must equal --night. */
+  background-image:radial-gradient(140% 400px at 85% -60px, #3c452a 0%, #2c4a33 28%, #194a39 52%, #10322b 76%, #0c2622 100%);
+  background-repeat:no-repeat; background-size:100% 400px; background-position:50% 0;
   overflow-wrap:break-word; word-break:break-word; overflow-wrap:anywhere;
 }
-body::before{
-  content:""; position:fixed; top:0; right:0; bottom:0; left:0; z-index:-1; pointer-events:none;
-  background:
-    radial-gradient(900px 420px at 85% -60px, rgba(227,170,60,.20), transparent 70%),
-    radial-gradient(700px 500px at 0% 0%, rgba(30,107,71,.55), transparent 70%),
-    linear-gradient(var(--night), #081a17 70%);
-}
-#snow{position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:0}
+#snow{position:fixed; top:0; left:0; pointer-events:none; z-index:0}
 .wrap{position:relative; z-index:1; max-width:720px; margin:0 auto; padding:0 14px 40px}
 button,input,select{font:inherit; color:inherit}
 button{cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent}
@@ -77,8 +74,8 @@ h1{margin:.05em 0 0; font-family:"Mountains of Christmas",Fraunces,Georgia,serif
 .award svg{display:block; width:100%; height:auto; overflow:visible}
 .award .cap{display:block; font-size:.72rem; font-weight:800; line-height:1.2; margin-top:2px; color:var(--gold-l)}
 .award[data-s="crate"] .lamp,.award:not([data-s="crate"]) .crate{display:none}
-.award .glow{opacity:0; transition:opacity .3s}
-.award[data-s="on"] .glow{opacity:1}
+.award svg{transition:filter .3s}
+.award[data-s="on"] svg{-webkit-filter:drop-shadow(0 0 12px #ffe08a); filter:drop-shadow(0 0 12px #ffe08a)}
 .award[data-s="on"] .shade{fill:#ffe9a6}
 .award[data-s="crate"]:hover svg{animation:wiggle .5s}
 @keyframes wiggle{25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
@@ -174,7 +171,7 @@ label.f{display:block; font-weight:800; margin:0 0 4px}
 .roofWrap{position:relative}
 .roofWrap::before{content:""; position:absolute; right:17%; bottom:0; width:26px; height:46px; background:#8c3b34; border-top:7px solid #fff; border-radius:3px 3px 0 0}
 .roof{position:relative; height:56px; background:#3d2b27; clip-path:polygon(50% 0,100% 100%,0 100%)}
-.walls{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; padding:14px; border-radius:0 0 10px 10px; background:#8c3b34 repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 2px,transparent 2px 18px)}
+.walls{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; padding:14px; border-radius:0 0 10px 10px; background:repeating-linear-gradient(0deg,#78332d 0 2px,#8c3b34 2px 18px)}
 .win{aspect-ratio:1; min-height:70px; padding:0; border:4px solid #f4ead2; border-radius:8px; background:#16263d; overflow:hidden; display:grid; place-items:center; font-size:clamp(30px,10vw,44px); line-height:1; touch-action:manipulation; -webkit-tap-highlight-color:transparent; user-select:none}
 .win .pop{display:block; transform:translateY(120%); transition:transform .1s}
 .win.up{background:#f7d774}
@@ -226,7 +223,6 @@ footer .link{color:#fff}
     <button type="button" class="award" id="award" data-s="crate" aria-label="A mysterious crate marked FRAGILE. Tap to open it.">
       <svg viewBox="0 0 120 150" aria-hidden="true">
         <defs>
-          <radialGradient id="glowG"><stop offset="0" stop-color="#ffe9a6" stop-opacity=".95"/><stop offset="1" stop-color="#ffe9a6" stop-opacity="0"/></radialGradient>
           <pattern id="net" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H6M0 0V6" stroke="#2b1d18" stroke-width=".8" opacity=".6"/></pattern>
         </defs>
         <g class="crate">
@@ -236,7 +232,6 @@ footer .link{color:#fff}
           <path d="M60 30V8M52 16l8-9 8 9" stroke="#f6d98a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
         </g>
         <g class="lamp">
-          <circle class="glow" cx="60" cy="38" r="56" fill="url(#glowG)"/>
           <path class="shade" d="M41 8H79L98 58H22Z" fill="#f0c04c" stroke="#8a5a12" stroke-width="2" stroke-linejoin="round"/>
           <path d="M25 63H95" stroke="#3a2610" stroke-width="9" stroke-dasharray="2 3"/>
           <path d="M49 67C47 83 53 93 54 103C51 113 54 121 56 131L64 131C68 119 69 111 66 102C70 91 72 81 71 67Z" fill="#f1c7a3" stroke="#2b1d18" stroke-width="1.5"/>
@@ -479,7 +474,8 @@ $("#award").addEventListener("click", () => {
 const snow = (() => {
   const cvs = $("#snow"), ctx = cvs.getContext("2d");
   let on = !calm && ls.get("xmas.snow") !== "off", flakes = [], raf = 0, w = 0, h = 0;
-  const size = () => { const r = Math.min(devicePixelRatio || 1, 2); w = innerWidth; h = innerHeight; cvs.width = w * r; cvs.height = h * r; ctx.setTransform(r, 0, 0, r, 0, 0); };
+  const size = () => { const r = Math.min(devicePixelRatio || 1, 2); w = innerWidth; h = innerHeight + 120;   // a little taller than the screen, for when phone toolbars slide away
+    cvs.style.width = w + "px"; cvs.style.height = h + "px"; cvs.width = w * r; cvs.height = h * r; ctx.setTransform(r, 0, 0, r, 0, 0); };
   const make = top => ({ x:Math.random() * w, y:top ? -8 : Math.random() * h, r:1 + Math.random() * 2.6, v:.35 + Math.random() * 1.1, sway:Math.random() * 6.28, o:.35 + Math.random() * .55 });
   function frame(){
     ctx.clearRect(0, 0, w, h);
