@@ -518,9 +518,11 @@ $$(".tab").forEach(t => t.addEventListener("click", () => {
   if (t.dataset.tab !== "bop") bopStop(true);
 }));
 
+// Each phone remembers its own best scores under this name. Change the number to reset them on every phone.
+const BEST = "xmas.best2.";
 // A game's best score goes on the voter's ballot, which is what the family board reads.
 function postScore(game, score){
-  const key = "xmas.best." + game, prev = +ls.get(key) || 0;
+  const key = BEST + game, prev = +ls.get(key) || 0;
   if (score > prev) ls.set(key, String(score));
   const b = ballots.find(x => x.id === $("#player").value && x.owner === store?.uid);
   if (!b) return score > prev && score > 0 ? "New personal best! Cast a ballot to put it on the family board." : "";
@@ -579,7 +581,7 @@ const cells = Array.from({ length: 9 }, (_, i) => {
   b.innerHTML = `<span class="pop"></span>`; $("#walls").append(b); return b;
 });
 const clearCell = c => { clearTimeout(c.t); delete c.dataset.kind; c.classList.remove("up"); };
-$("#bopBest").textContent = +ls.get("xmas.best.bop") || 0;
+$("#bopBest").textContent = +ls.get(BEST + "bop") || 0;
 function bopSpawn(){
   if (!bop.on) return;
   const el = (performance.now() - bop.t0) / 1000, empty = cells.filter(c => !c.dataset.kind);
@@ -596,7 +598,7 @@ function bopStop(quiet){
   $("#bopStart").disabled = false; $("#bopStart").textContent = "Defend it again";
   if (quiet) { $("#bopMsg").textContent = ""; return; }
   const s = bop.score, extra = postScore("bop", s);
-  $("#bopBest").textContent = +ls.get("xmas.best.bop") || 0;
+  $("#bopBest").textContent = +ls.get(BEST + "bop") || 0;
   $("#bopMsg").textContent = (s >= 22 ? "Keep the change, ya filthy animal." : s >= 14 ? "House defended! The bandits are rethinking their careers." : s >= 7 ? "House mostly defended. There is a tarantula loose, though." : "They got the silverware. And the good towels.") + ` Final score: ${s}.` + (extra ? " " + extra : "");
 }
 $("#bopStart").addEventListener("click", () => {
