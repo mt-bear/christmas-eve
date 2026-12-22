@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas Eve Dinner: Who's Bringing What</title>
+<meta name="description" content="RSVP for Christmas Eve dinner and put your name on a dish. A roast, cod, and the rest is up to us.">
+<meta property="og:title" content="Christmas Eve Dinner: Who's Bringing What">
+<meta property="og:description" content="RSVP and put your name on a dish. A roast, cod, and the rest is up to us.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mt-bear.github.io/christmas-eve/dinner/">
+<meta property="og:image" content="https://mt-bear.github.io/christmas-eve/dinner/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Christmas Eve Dinner: Who's Bringing What">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#a81f2a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽️</text></svg>">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Caveat:wght@600;700&family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Every background colour on this page is solid on purpose: some phone screenshot and
+   print paths drop transparency from gradients and turn the page black. */
+:root{
+  color-scheme:only light;
+  --cream:#f8f1e1; --paper:#fffdf6; --line:#e7dcc3; --rule:#dfe7ee;
+  --ink:#2a2320; --muted:#74675c;
+  --red:#a81f2a; --red-d:#8a1620; --red-l:#f8e1dd;
+  --pine:#1f5a41; --pine-d:#164330; --pine-l:#e3efe2;
+  --gold:#e2a93b; --gold-l:#fbecc6; --gold-d:#8f6206;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; font-family:Figtree,system-ui,-apple-system,"Segoe UI",sans-serif; font-size:17px; line-height:1.5;
+  color:var(--ink); background:var(--cream);
+  overflow-wrap:break-word; word-break:break-word; overflow-wrap:anywhere;
+}
+h1,h2,h3{margin:0; font-family:"Berkshire Swash",Georgia,serif; font-weight:400; letter-spacing:.01em; line-height:1.15}
+p{margin:0}
+button,input,select{font:inherit; color:inherit}
+button{cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--gold); outline-offset:2px}
+[hidden]{display:none !important}
+.sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0)}
+
+/* ---------- tablecloth header ---------- */
+.hero{
+  position:relative; text-align:center; color:#fff7ea; padding:24px 16px 46px;
+  background-color:#a81f2a;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Crect width='56' height='56' fill='%23a81f2a'/%3E%3Crect width='28' height='28' fill='%238f1722'/%3E%3Crect x='28' y='28' width='28' height='28' fill='%23bd2b36'/%3E%3C/svg%3E");
+}
+.hero::after{ /* pinked edge, like a cloth cut with zigzag scissors */
+  content:""; position:absolute; left:0; right:0; bottom:-1px; height:14px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Cpath d='M0 14L14 0L28 14Z' fill='%23f8f1e1'/%3E%3C/svg%3E") repeat-x left bottom;
+  background-size:28px 14px;
+}
+.setting{display:block; width:min(250px,72vw); height:auto; margin:0 auto 8px}
+.kicker{font-size:.76rem; font-weight:800; letter-spacing:.18em; text-transform:uppercase; color:#ffd9a0}
+.hero h1{font-size:clamp(2.2rem,9vw,3.5rem); text-shadow:0 2px 0 #6d0f18; margin-top:2px}
+.date{font-weight:700; margin-top:4px}
+.sub{max-width:34ch; margin:8px auto 0; font-size:1.02rem}
+.you{
+  margin:14px auto 0; display:inline-flex; align-items:center; gap:8px; max-width:100%;
+  background:#7c121c; border:1.5px solid #d4636c; padding:6px 7px 6px 14px; border-radius:999px; font-size:.92rem;
+}
+.you b{min-width:0}
+.you button{border:0; background:#fff7ea; color:var(--red-d); font-weight:800; border-radius:999px; padding:6px 12px; font-size:.82rem; flex:none}
+
+main{max-width:760px; margin:0 auto; padding:14px 14px 30px}
+.banner{background:var(--gold-l); border:1.5px solid #ecd28f; color:#6a4a05; border-radius:14px; padding:10px 14px; font-size:.9rem; margin-bottom:12px}
+
+.stats{display:grid; grid-template-columns:repeat(3,1fr); gap:10px}
+.stat{background:var(--paper); border:1.5px solid var(--line); border-radius:16px; padding:10px 6px 9px; text-align:center}
+.stat b{display:block; font-family:"Berkshire Swash",Georgia,serif; font-weight:400; font-size:2rem; line-height:1.05; color:var(--pine)}
+.stat span{font-size:.72rem; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:.07em}
+
+.card{background:var(--paper); border:1.5px solid var(--line); border-radius:18px; box-shadow:0 6px 18px rgba(70,45,20,.08); margin-top:16px; padding:16px 16px 18px}
+.card h2{font-size:1.55rem; color:var(--red-d)}
+.lede{color:var(--muted); font-size:.93rem; margin:2px 0 10px}
+.aside{color:var(--muted); font-size:.9rem; margin-top:10px; padding-top:10px; border-top:1.5px dashed var(--line)}
+.center{text-align:center}
+
+.plan ul{list-style:none; margin:10px 0 0; padding:0; display:grid; gap:10px}
+.plan li{display:flex; gap:10px; align-items:flex-start}
+.plan li>span{font-size:1.5rem; line-height:1.25; flex:none}
+.plan li>div{min-width:0}
+
+/* ---------- forms ---------- */
+label.f{display:block; font-weight:800; font-size:.86rem; margin:12px 0 6px}
+.txt{width:100%; padding:12px 14px; border-radius:12px; border:1.5px solid var(--line); background:#fff; font-size:17px}
+.sel{padding:12px 10px; border-radius:12px; border:1.5px solid var(--line); background:#fff; font-size:16px; max-width:100%}
+.txt:focus,.sel:focus{outline:none; border-color:var(--pine); box-shadow:0 0 0 3px #cfe4d4}
+.seg{display:grid; grid-template-columns:repeat(3,1fr); gap:6px; background:#efe6d2; padding:5px; border-radius:14px}
+.seg button{border:0; background:transparent; padding:10px 4px; border-radius:10px; font-weight:800; font-size:.9rem; color:var(--muted)}
+.seg button[aria-pressed=true]{background:#fff; color:var(--pine-d); box-shadow:0 2px 6px rgba(70,45,20,.14)}
+.stepper{display:inline-flex; align-items:center; border:1.5px solid var(--line); border-radius:12px; background:#fff; overflow:hidden}
+.stepper button{border:0; background:transparent; width:46px; height:46px; font-size:1.3rem; font-weight:800; color:var(--pine)}
+.stepper output{min-width:38px; text-align:center; font-weight:800; font-size:1.1rem}
+.row{display:flex; gap:8px; align-items:center; flex-wrap:wrap}
+.row.end{justify-content:flex-end; margin-top:14px}
+.row.split{justify-content:space-between; align-items:flex-end; margin-top:12px}
+.btn{border:0; border-radius:999px; padding:11px 18px; font-weight:800; font-size:.98rem; background:var(--pine); color:#fff}
+.btn:active{background:var(--pine-d)}
+.btn.red{background:var(--red)} .btn.red:active{background:var(--red-d)}
+.btn.ghost{background:transparent; color:var(--pine-d); border:1.5px solid #cfc3a6; padding:9.5px 16.5px}
+.btn.sm{padding:8px 13px; font-size:.86rem}
+.btn.ghost.sm{padding:6.5px 11.5px}
+.btn[disabled]{opacity:.5; pointer-events:none}
+.ico{border:0; background:transparent; color:#a8997f; font-size:1rem; padding:5px 7px; border-radius:8px; line-height:1; flex:none}
+.ico:hover{color:var(--red); background:#f4ead6}
+.link{border:0; background:none; padding:0; color:inherit; text-decoration:underline; font-weight:700}
+
+/* ---------- guests ---------- */
+.groupT{margin:16px 0 6px; font-size:.76rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+.glist{list-style:none; margin:0; padding:0; display:grid; gap:6px}
+.glist li{display:flex; align-items:center; gap:10px; padding:8px 8px 8px 10px; border-radius:12px; background:#f6eedc}
+.orn{position:relative; width:34px; height:34px; border-radius:50%; flex:none; display:grid; place-items:center; color:#fff; font-weight:800; font-size:.8rem; margin-top:5px}
+.orn::before{content:""; position:absolute; top:-6px; left:50%; width:10px; height:7px; margin-left:-5px; border-radius:2px 2px 0 0; background:#c9a24a}
+.nm{flex:1; min-width:0; font-weight:700; line-height:1.3}
+.nm small{display:block; font-weight:600; color:var(--muted); font-size:.8rem}
+.pill{font-size:.7rem; font-weight:800; padding:4px 9px; border-radius:999px; text-transform:uppercase; letter-spacing:.05em; flex:none}
+.pill.yes{background:var(--pine-l); color:var(--pine-d)} .pill.maybe{background:var(--gold-l); color:var(--gold-d)} .pill.no{background:var(--red-l); color:var(--red-d)}
+.empty{padding:14px; text-align:center; color:var(--muted); background:#f6eedc; border-radius:12px; font-size:.92rem; margin-top:12px}
+.hhbar{display:flex; flex-wrap:wrap; gap:6px; margin:2px 0 6px}
+.hhchip{border:1.5px solid var(--line); background:#fff; border-radius:999px; padding:6px 12px; font-weight:800; font-size:.85rem; color:var(--muted); max-width:100%}
+.hhchip[aria-pressed=true]{background:var(--pine); border-color:var(--pine); color:#fff}
+.hhchip.add{border-style:dashed; color:var(--pine-d)}
+.hhnote{font-size:.82rem; color:var(--muted)}
+.hhlist{list-style:none; margin:10px 0 0; padding:0; display:grid; gap:8px}
+.hhlist li{display:flex; align-items:center; gap:8px; padding:10px; border-radius:12px; background:#f6eedc}
+.hhlist li.on{background:var(--pine-l)}
+
+/* ---------- the table ---------- */
+.wood{max-width:540px; margin:10px auto 0; border-radius:22px; padding:4px 8px; border:3px solid #855a30;
+  background-color:#b07a45; background-image:linear-gradient(90deg,#a87240 0%,#bb8650 35%,#ad7743 70%,#b98349 100%)}
+.seats{display:flex; flex-wrap:wrap; justify-content:center; gap:6px; min-height:34px; padding:7px 4px}
+.seat{width:20px; height:20px; border-radius:50%; background:#fff; border:2px solid #d7cbb0; box-shadow:inset 0 0 0 3px #fff, inset 0 0 0 4.5px #bd2b36}
+.seat.maybe{background:#c18f5c; border:2px dashed #f3e3c8; box-shadow:none}
+.runner{border-radius:12px; background:#1f5a41; border:2px solid #e2a93b; padding:10px 4px; display:grid; grid-template-columns:repeat(4,1fr); gap:10px 2px}
+@media (min-width:520px){.runner{grid-template-columns:repeat(6,1fr)}}
+.dish{border:0; background:transparent; padding:0; display:grid; justify-items:center; align-content:start; gap:3px; color:#f3ead6; font-size:.68rem; font-weight:700; line-height:1.15; min-width:0}
+.dish i{font-style:normal; width:46px; height:46px; border-radius:50%; display:grid; place-items:center; font-size:1.5rem; background:#fffdf6; border:2px solid #e7dcc3}
+.dish[data-state=open] i{background:#2d6c50; border:2px dashed #a9cdb8}
+.dish[data-state=open] i span{filter:grayscale(1); opacity:.45}
+.dish[data-state=partial] i{border-color:var(--gold); box-shadow:0 0 0 3px var(--gold)}
+.dish[data-state=full] i{border-color:#fff; box-shadow:0 0 0 3px #fbecc6}
+.tcap{text-align:center; font-size:.93rem; color:var(--muted); margin-top:10px}
+
+/* ---------- the sign-up sheet ---------- */
+.progress{height:12px; border-radius:999px; background:#efe6d2; overflow:hidden; margin:4px 0 6px}
+.progress i{display:block; height:100%; width:0; background:var(--pine); border-radius:999px; transition:width .5s}
+.ptext{font-size:.88rem; color:var(--muted); font-weight:700}
+.omatic{margin-top:12px; background:var(--gold-l); border:1.5px solid #ecd28f; border-radius:14px; padding:11px 12px}
+.omatic .row{justify-content:space-between}
+.omatic p{font-size:.92rem; color:#6a4a05; font-weight:700; min-width:0; flex:1}
+.reel{margin-top:10px; background:#fff; border:2px solid var(--gold); border-radius:12px; padding:10px 12px; text-align:center}
+.reel b{display:block; font-family:Caveat,"Segoe Print","Bradley Hand",cursive; font-size:1.7rem; line-height:1.15; color:var(--red-d)}
+.reel small{color:var(--muted); font-weight:700}
+.needs{list-style:none; margin:8px 0 0; padding:0}
+.need{padding:13px 0 12px; border-top:1.5px dashed var(--line)}
+.need:first-child{border-top:0}
+.needTop{display:flex; align-items:flex-start; gap:10px}
+.needIco{font-size:1.5rem; line-height:1.2; flex:none; width:26px; text-align:center}
+.needLbl{flex:1; min-width:0}
+.needLbl b{display:block; font-size:1.06rem; line-height:1.3}
+.needLbl small{display:block; color:var(--muted); font-size:.87rem; line-height:1.35; margin-top:1px}
+.stamp{flex:none; font-size:.66rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; padding:3px 7px; border:2px solid; border-radius:6px; transform:rotate(-4deg); margin-top:3px; white-space:nowrap}
+.stamp.open{color:var(--red)} .stamp.partial{color:var(--gold-d)} .stamp.full{color:var(--pine)}
+.lines{list-style:none; margin:8px 0 0 36px; padding:0}
+.lines li{display:flex; align-items:flex-end; gap:4px; border-bottom:1.5px solid var(--rule); min-height:2.15rem; padding:2px 0 1px}
+.hand{font-family:Caveat,"Segoe Print","Bradley Hand",cursive; font-size:1.45rem; font-weight:700; line-height:1.2; flex:1; min-width:0}
+.hand .by{font-weight:600}
+.hand .qty{font-weight:600; font-size:1.2rem}
+.lines li.blank{color:#b9ad97; font-style:italic; font-size:.84rem}
+.acts{margin:9px 0 0 36px; display:flex; flex-wrap:wrap; gap:6px}
+.addbar{display:grid; grid-template-columns:1fr; gap:8px; margin-top:12px}
+@media (min-width:520px){.addbar{grid-template-columns:1fr auto auto}}
+.flash{animation:flash 1.5s ease-out 1}
+@keyframes flash{0%{box-shadow:0 0 0 0 #e2a93b}60%{box-shadow:0 0 0 10px #fbecc6}100%{box-shadow:0 0 0 0 #fffdf6}}
+
+/* ---------- doors ---------- */
+.doors{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:10px}
+.door{position:relative; min-height:88px; border-radius:12px 12px 4px 4px; border:2px solid var(--pine-d); background:var(--pine); color:#fff7ea;
+  font-family:"Berkshire Swash",Georgia,serif; font-size:1.7rem; line-height:1; padding:0 12px 0 6px}
+.door::after{content:""; position:absolute; right:6px; top:50%; width:6px; height:6px; border-radius:50%; background:var(--gold)}
+.door small{display:block; font-family:Figtree,sans-serif; font-size:.62rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; margin-top:4px}
+.door[data-s=locked]{background:#93aa9e; border-color:#7b9488}
+.door[data-s=seen]{background:#2d6c50}
+.door[aria-expanded=true]{background:var(--gold-l); color:var(--red-d); border-color:var(--gold)}
+.doorBody{margin-top:10px; padding:12px 14px; border-radius:12px; background:var(--gold-l); border:1.5px solid #ecd28f}
+.doorBody h3{font-size:1.3rem; color:var(--red-d); margin-bottom:4px}
+.doorBody p+p{margin-top:8px}
+.carols{display:grid; gap:6px; margin-top:8px}
+.carols details{background:#fff; border-radius:10px; padding:8px 12px; font-weight:700}
+.carols summary{cursor:pointer; font-size:1.35rem}
+
+/* ---------- the kids' table ---------- */
+.game{border:1.5px solid var(--line); border-radius:14px; background:#fff; margin-top:10px}
+.game>summary{cursor:pointer; padding:12px 14px; font-weight:800; list-style-position:inside}
+.game>summary small{display:block; font-weight:600; color:var(--muted); font-size:.84rem; margin-left:1.2em}
+.gameIn{padding:0 14px 14px}
+.hint{color:var(--muted); font-size:.92rem}
+.hud{display:flex; justify-content:space-between; gap:8px; font-weight:800; margin:10px 0 8px; font-size:.95rem}
+.rush{position:relative; height:300px; border-radius:14px; overflow:hidden; border:2px solid var(--line); background:#f3ead6; -webkit-user-select:none; user-select:none}
+.rush.on{touch-action:none; cursor:grabbing}
+.drop{position:absolute; left:0; top:0; width:32px; text-align:center; font-size:1.7rem; line-height:1; will-change:transform}
+.plateP{position:absolute; left:0; bottom:6px; width:56px; text-align:center; font-size:2.5rem; line-height:1}
+.plateP.hit{animation:bump .18s}
+.plateP.ouch{animation:shake .25s}
+@keyframes bump{50%{margin-bottom:-5px}}
+@keyframes shake{25%{margin-left:-6px}75%{margin-left:6px}}
+.rushMsg{position:absolute; left:14px; right:14px; top:38%; text-align:center; font-weight:800; font-size:1.05rem}
+.legend{font-size:.84rem; color:var(--muted); text-align:center; margin:8px 0}
+.board{margin:6px 0 0; padding-left:1.5em}
+.board li{font-weight:700}
+.board li span{color:var(--muted); font-weight:600}
+.mgrid{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; max-width:340px; margin:10px auto}
+.mcard{height:64px; border-radius:12px; border:2px solid var(--pine-d); background:var(--pine); color:#fff7ea; font-size:1.8rem; line-height:1; padding:0}
+.mcard[data-s=up]{background:#fff; border-color:var(--gold)}
+.mcard[data-s=done]{background:var(--pine-l); border-color:#bcd6c0}
+.lib{display:grid; gap:8px; margin-top:10px}
+@media (min-width:520px){.lib{grid-template-columns:1fr 1fr}}
+.poem{margin-top:10px; background:var(--gold-l); border:1.5px solid #ecd28f; border-radius:12px; padding:12px 14px; font-size:1.02rem; line-height:1.6}
+.poem b{color:var(--red-d); text-decoration:underline}
+
+footer{max-width:760px; margin:0 auto; text-align:center; color:var(--muted); font-size:.86rem; padding:4px 18px 44px}
+footer p+p{margin-top:10px}
+
+/* ---------- pop-up sheets + toast ---------- */
+.modal{position:fixed; top:0; right:0; bottom:0; left:0; background:rgba(40,24,14,.6); display:none; align-items:flex-start; justify-content:center; z-index:50; padding:7vh 14px 14px; overflow:auto}
+.modal.open{display:flex}
+.sheet{background:var(--paper); border-radius:20px; padding:20px; width:100%; max-width:440px; box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.sheet h3{font-size:1.5rem; color:var(--red-d); margin-bottom:4px}
+.sheet p{color:var(--muted)}
+.sheet .txt{margin-top:10px}
+.chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px}
+.chip{border:1.5px solid #cfc3a6; background:#fff; border-radius:999px; padding:6px 11px; font-size:.86rem; font-weight:700; color:var(--pine-d); max-width:100%}
+.quip{margin-top:8px; min-height:1.4em; font-size:.9rem; font-weight:700; color:var(--gold-d)}
+.as{font-size:.84rem; margin-top:8px}
+.countrow{display:flex; gap:10px; margin:12px 0 4px}
+.countrow div{flex:1; background:#f6eedc; border-radius:14px; padding:10px; text-align:center}
+.countrow b{display:block; font-family:"Berkshire Swash",Georgia,serif; font-weight:400; font-size:2.3rem; color:var(--pine); line-height:1}
+.countrow span{display:block; font-size:.74rem; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:.06em}
+.note{font-size:.9rem; background:var(--gold-l); border:1.5px solid #ecd28f; color:#6a4a05 !important; border-radius:12px; padding:10px 12px; margin-top:10px}
+.bigStamp{display:inline-block; font-size:.8rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--pine); border:3px solid var(--pine); border-radius:8px; padding:4px 10px; transform:rotate(-5deg); margin-bottom:10px}
+.modal.open .bigStamp{animation:stampIn .45s cubic-bezier(.2,1.4,.4,1) 1}
+@keyframes stampIn{0%{transform:rotate(-16deg) scale(2.6); opacity:0}100%{transform:rotate(-5deg) scale(1); opacity:1}}
+.toast{position:fixed; left:12px; right:12px; bottom:20px; margin:0 auto; max-width:460px; background:var(--ink); color:#fff7ea; padding:12px 18px; border-radius:14px;
+  font-weight:700; z-index:60; text-align:center; transform:translateY(140px); visibility:hidden; transition:transform .3s, visibility .3s}
+.toast.show{transform:translateY(0); visibility:visible}
+@media (prefers-reduced-motion:reduce){*{animation:none !important; transition:none !important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="setting" viewBox="0 0 240 124" role="img" aria-labelledby="setT">
+    <title id="setT">A place setting. The plate counts the days until dinner.</title>
+    <g fill="#e4e0d6" stroke="#8f897a" stroke-width="1.5" stroke-linejoin="round">
+      <path d="M33 14v26a9 9 0 0 0 6 8.5V104a3.5 3.5 0 0 0 7 0V48.5a9 9 0 0 0 6-8.5V14h-4v22h-3.5V14h-4v22H37V14z"/>
+      <path d="M193 12c9 8 11 30 9 50h-9z"/><rect x="193" y="62" width="8" height="46" rx="4"/>
+      <ellipse cx="219" cy="28" rx="8.5" ry="14"/><rect x="216" y="40" width="6" height="68" rx="3"/>
+    </g>
+    <circle cx="120" cy="62" r="56" fill="#fffdf6" stroke="#d9cdb2" stroke-width="2"/>
+    <circle cx="120" cy="62" r="45" fill="none" stroke="#1f5a41" stroke-width="2"/>
+    <circle cx="120" cy="62" r="41" fill="none" stroke="#e2a93b" stroke-width="1.2"/>
+    <text id="plateNum" x="120" y="71" text-anchor="middle" font-family="'Berkshire Swash',Georgia,serif" font-size="44" fill="#a81f2a">3</text>
+    <text id="plateCap" x="120" y="86" text-anchor="middle" font-family="Figtree,system-ui,sans-serif" font-size="8.5" font-weight="800" letter-spacing="1" fill="#74675c">DAYS TO GO</text>
+  </svg>
+  <p class="kicker">The official sign-up sheet</p>
+  <h1>Christmas Eve Dinner</h1>
+  <p class="date">Thursday · December 24, 2026</p>
+  <p class="sub">The votes are counted and the menu is set. RSVP, then put your name next to something delicious.</p>
+  <div class="you">You're <b id="youName">a guest</b><button id="changeName" type="button">Set name</button></div>
+</header>
+
+<main>
+  <div class="banner" id="banner" hidden></div>
+  <noscript><div class="banner">This sign-up sheet needs JavaScript switched on. (Or just text the host what you're bringing.)</div></noscript>
+
+  <section class="stats" aria-label="Summary">
+    <div class="stat"><b id="sComing">0</b><span>Coming</span></div>
+    <div class="stat"><b id="sMaybe">0</b><span>Maybe</span></div>
+    <div class="stat"><b id="sDishes">0/0</b><span>Covered</span></div>
+  </section>
+
+  <section class="card plan" aria-labelledby="planH">
+    <h2 id="planH">The menu, as decided</h2>
+    <ul>
+      <li><span>🥩</span><div><b>A roast.</b> John called it. No pressure, John. (Some pressure, John.)</div></li>
+      <li><span>🐟</span><div><b>Fish, and this year it's cod.</b> It's standing in for the red snapper. Same tradition, different fish. And yes, regular cod. Not lutefisk. Everyone can relax.</div></li>
+      <li><span>🥔</span><div><b>The rest is up to us:</b> potatoes of some kind, salad of some kind, rolls, drinks, dessert, and whatever else makes it Christmas.</div></li>
+    </ul>
+    <p class="aside">For the record: fish won the vote, potluck took second and the roast took third, so we're doing all three. The goose got exactly one vote. You know who you are.</p>
+  </section>
+
+  <section class="card" id="rsvpCard" aria-labelledby="rsvpH">
+    <h2 id="rsvpH">RSVP</h2>
+    <p class="lede">One RSVP per household does it.</p>
+    <div id="hhWrap" hidden>
+      <label class="f" style="margin-top:4px">RSVPing for</label>
+      <div class="hhbar" id="hhBar"></div>
+      <p class="hhnote">Adding family who aren't in the group text? Tap <b>+ Another household</b>. You can switch between them any time from this phone.</p>
+    </div>
+    <form id="rsvpForm" autocomplete="off">
+      <label class="f" for="rsvpName">Name (or household)</label>
+      <input class="txt" type="text" id="rsvpName" maxlength="60" autocapitalize="words" enterkeyhint="done" placeholder="e.g. Aunt Dot &amp; Ray" required>
+      <label class="f" id="segL">Are you coming?</label>
+      <div class="seg" role="group" aria-labelledby="segL">
+        <button type="button" data-status="yes" aria-pressed="true">Coming 🎄</button>
+        <button type="button" data-status="maybe" aria-pressed="false">Maybe 🤔</button>
+        <button type="button" data-status="no" aria-pressed="false">Can't 😢</button>
+      </div>
+      <div class="row split">
+        <div>
+          <label class="f" style="margin-top:0" id="sizeL">How many of you?</label>
+          <div class="stepper" role="group" aria-labelledby="sizeL">
+            <button type="button" id="sizeDown" aria-label="Fewer">−</button>
+            <output id="sizeOut">1</output>
+            <button type="button" id="sizeUp" aria-label="More">+</button>
+          </div>
+        </div>
+        <button class="btn red" type="submit" id="rsvpBtn">Save RSVP</button>
+      </div>
+    </form>
+    <p style="margin-top:12px"><button class="btn ghost sm" type="button" id="addHHBtn">+ RSVP for another household</button></p>
+    <div id="guestList"></div>
+  </section>
+
+  <section class="card" aria-labelledby="tableH">
+    <h2 id="tableH">The table so far</h2>
+    <p class="lede">A plate for everyone who's coming, a dish for everything that's spoken for. Tap an empty spot to claim it.</p>
+    <div class="wood">
+      <div class="seats" id="seatsTop"></div>
+      <div class="runner" id="dishes"></div>
+      <div class="seats" id="seatsBot"></div>
+    </div>
+    <p class="tcap" id="tableCap" aria-live="polite"></p>
+  </section>
+
+  <section class="card" id="sheetCard" aria-labelledby="sheetH">
+    <h2 id="sheetH">The sign-up sheet</h2>
+    <p class="lede">Put your name on a line and write in what you're bringing. The suggestions are only there to get you thinking.</p>
+    <div class="progress"><i id="pBar"></i></div>
+    <div class="ptext" id="pText">Opening the sheet…</div>
+    <div class="omatic">
+      <div class="row">
+        <p>Can't decide what to bring? Ask the <span style="white-space:nowrap">Dish-O-Matic.</span></p>
+        <button type="button" class="btn sm" id="spinBtn">Pick for me</button>
+      </div>
+      <div class="reel" id="reel" hidden>
+        <b id="reelIdea"></b><small id="reelNeed"></small>
+        <div class="row" style="justify-content:center; margin-top:8px"><button type="button" class="btn sm red" id="reelTake">I'll bring that</button></div>
+      </div>
+    </div>
+    <ul class="needs" id="needList"></ul>
+    <div class="row" style="margin-top:6px; justify-content:space-between">
+      <span class="hint">Everyone sees changes as they happen.</span>
+      <button type="button" class="btn ghost sm" id="copyBtn">Copy the whole list</button>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="extraH">
+    <h2 id="extraH">Bringing something else?</h2>
+    <p class="lede">Anything that isn't on the sheet: a family recipe, a game, your famous whatever-it-is.</p>
+    <div id="extraList"></div>
+    <form class="addbar" id="extraForm" autocomplete="off">
+      <input class="txt" type="text" id="extraLabel" maxlength="60" autocapitalize="sentences" enterkeyhint="done" placeholder="I'm also bringing…" required>
+      <select class="sel" id="extraCat" aria-label="Kind of thing"></select>
+      <button class="btn" type="submit">Add</button>
+    </form>
+  </section>
+
+  <section class="card" aria-labelledby="doorsH">
+    <h2 id="doorsH">Four little doors</h2>
+    <p class="lede">One for each day until dinner. No peeking ahead; the doors know what day it is.</p>
+    <div class="doors" id="doors"></div>
+    <div class="doorBody" id="doorBody" hidden aria-live="polite"></div>
+  </section>
+
+  <section class="card" aria-labelledby="kidsH">
+    <h2 id="kidsH">The kids' table</h2>
+    <p class="lede">Where the fun is. Grown-ups may sit here if they behave.</p>
+
+    <details class="game" id="gRush">
+      <summary>🍽️ Second Helpings <small>Catch dinner on your plate before it hits the floor.</small></summary>
+      <div class="gameIn">
+        <p class="hint">Slide the plate under the good stuff. You get 30 seconds and one plate.</p>
+        <div class="hud"><span>Score <span id="rushScore">0</span></span><span>Time <span id="rushTime">30</span></span><span>Best <span id="rushBest">0</span></span></div>
+        <div class="rush" id="rush">
+          <p class="rushMsg" id="rushMsg" aria-live="polite">Dinner is about to be served. From above.</p>
+          <div class="plateP" id="plateP" aria-hidden="true">🍽️</div>
+        </div>
+        <p class="legend">🥔 🥖 🥗 +1 · 🥧 🐟 +2 · 🥩 +3 · 🧦 socks −2 · 🧱 fruitcake −3</p>
+        <p class="center"><button type="button" class="btn" id="rushStart">Grab a plate</button></p>
+        <p class="hint" id="rushWho" style="margin-top:10px"></p>
+        <ol class="board" id="board"></ol>
+      </div>
+    </details>
+
+    <details class="game" id="gMem">
+      <summary>🍪 Cookie Swap <small>Find the matching treats in as few flips as you can.</small></summary>
+      <div class="gameIn">
+        <div class="hud"><span>Flips <span id="memMoves">0</span></span><span>Fewest <span id="memBest">–</span></span></div>
+        <div class="mgrid" id="mgrid"></div>
+        <p class="center" id="memMsg" aria-live="polite" style="font-weight:800; min-height:1.5em"></p>
+        <p class="center"><button type="button" class="btn ghost sm" id="memNew">Shuffle the tin</button></p>
+      </div>
+    </details>
+
+    <details class="game" id="gLib">
+      <summary>📜 The Bite Before Christmas <small>Fill in six words and get a brand new holiday classic.</small></summary>
+      <div class="gameIn">
+        <form id="libForm" autocomplete="off">
+          <div class="lib">
+            <input class="txt" data-k="who" maxlength="24" autocapitalize="words" placeholder="Someone at dinner" required>
+            <input class="txt" data-k="food" maxlength="24" placeholder="A food" required>
+            <input class="txt" data-k="adj" maxlength="20" placeholder="A describing word (lumpy, fancy…)" required>
+            <input class="txt" data-k="noise" maxlength="20" placeholder="A loud noise" required>
+            <input class="txt" data-k="num" maxlength="8" inputmode="numeric" placeholder="A number" required>
+            <input class="txt" data-k="verb" maxlength="20" placeholder="An action ending in -ing" required>
+          </div>
+          <p class="center" style="margin-top:10px"><button class="btn" type="submit">Write my poem</button></p>
+        </form>
+        <div class="poem" id="poem" hidden aria-live="polite"></div>
+      </div>
+    </details>
+  </section>
+
+  <section class="card" id="hostCard" hidden aria-labelledby="hostH">
+    <h2 id="hostH">Host tools</h2>
+    <p class="lede">Only you see this. While you're signed in, every line and household also gets a ✕ so you can tidy up.</p>
+    <form class="addbar" id="needForm" autocomplete="off">
+      <input class="txt" type="text" id="needLabel" maxlength="60" placeholder="Add something we need…" required>
+      <select class="sel" id="needCat" aria-label="Kind of thing"></select>
+      <button class="btn" type="submit">Add to the sheet</button>
+      <input class="txt" type="text" id="needHint" maxlength="80" placeholder="A note or amount (optional)">
+    </form>
+  </section>
+</main>
+
+<footer>
+  <p><b>The fine print:</b> Seconds are encouraged; thirds are between you and your waistband. Whoever says “I'm not that hungry” and then eats four rolls will be entered in the minutes. The “is Die Hard a Christmas movie” debate is tabled until dessert. Nobody eats after midnight, per Gremlins safety regulations. Any reindeer found on the roof should be reported to the nearest eight-year-old.</p>
+  <p id="hostLine"></p>
+</footer>
+
+<!-- name -->
+<div class="modal" id="nameModal" role="dialog" aria-modal="true" aria-labelledby="nameH">
+  <form class="sheet" id="nameForm" autocomplete="off">
+    <h3 id="nameH">Who do we thank?</h3>
+    <p id="nameP">Your name goes next to whatever you bring.</p>
+    <input class="txt" type="text" id="nameInput" maxlength="60" autocapitalize="words" enterkeyhint="done" placeholder="Your name" required>
+    <div class="row end">
+      <button class="btn ghost" type="button" id="nameCancel">Cancel</button>
+      <button class="btn" type="submit">Save</button>
+    </div>
+  </form>
+</div>
+
+<!-- households on this device -->
+<div class="modal" id="hhModal" role="dialog" aria-modal="true" aria-labelledby="hhH">
+  <div class="sheet">
+    <h3 id="hhH">Your households</h3>
+    <p>Everything added from this phone or browser stays editable here. Pick who you're signing up as.</p>
+    <ul class="hhlist" id="hhList"></ul>
+    <div class="row" style="justify-content:space-between; margin-top:14px">
+      <button class="btn ghost" type="button" id="hhAdd">+ Another household</button>
+      <button class="btn" type="button" id="hhDone">Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- are you sure -->
+<div class="modal" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmH">
+  <div class="sheet">
+    <h3 id="confirmH">Are you sure?</h3>
+    <p id="confirmText"></p>
+    <div class="row end">
+      <button class="btn ghost" type="button" id="confirmNo">Keep it</button>
+      <button class="btn red" type="button" id="confirmYes">Yes</button>
+    </div>
+  </div>
+</div>
+
+<!-- what are you bringing -->
+<div class="modal" id="bringModal" role="dialog" aria-modal="true" aria-labelledby="bringH">
+  <form class="sheet" id="bringForm" autocomplete="off">
+    <h3 id="bringH">What are you bringing?</h3>
+    <p id="bringSoFar"></p>
+    <div class="chips" id="bringIdeas"></div>
+    <label class="sr" for="bringWhat">What you're bringing</label>
+    <input class="txt" type="text" id="bringWhat" maxlength="60" autocapitalize="sentences" enterkeyhint="done" placeholder="Write it in" required>
+    <label class="sr" for="bringQty">How much (optional)</label>
+    <input class="txt" type="text" id="bringQty" maxlength="40" enterkeyhint="done" placeholder="How much? (optional)">
+    <p class="quip" id="bringQuip" aria-live="polite"></p>
+    <p class="as">Signing up as <b id="bringAs"></b></p>
+    <div class="row end">
+      <button class="btn ghost" type="button" id="bringCancel">Cancel</button>
+      <button class="btn red" type="submit" id="bringSave">Put me down</button>
+    </div>
+  </form>
+</div>
+
+<!-- headcount reminder -->
+<div class="modal" id="gotModal" role="dialog" aria-modal="true" aria-labelledby="gotH">
+  <div class="sheet">
+    <div class="bigStamp">On the sheet</div>
+    <h3 id="gotH">You're down for <span id="gotItem"></span></h3>
+    <p>Before you shop, here's who we're feeding so far.</p>
+    <div class="countrow">
+      <div><b id="gotComing">0</b><span>Coming</span></div>
+      <div><b id="gotMaybe">0</b><span>Maybe</span></div>
+    </div>
+    <p class="note" id="gotNote" hidden></p>
+    <div class="row end">
+      <button class="btn ghost" type="button" id="gotRsvp" hidden>RSVP now</button>
+      <button class="btn" type="button" id="gotOk">Got it</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module">
+/* =====================================================================
+   SETUP: the only part you edit.
+   Same Firebase project as the Thanksgiving sheet and the dinner poll.
+   The three Firestore collections named below must be allowed in
+   firestore.rules.
+   ===================================================================== */
+const CONFIG = {
+  eve: [2026, 11, 24],               // year, month (0 = January), day
+  cols: { guests:"eveGuests", brings:"eveBrings", needs:"eveNeeds" },
+  firebase: {
+    apiKey: "AIzaSyBS0pjg656-bWY_eu7ytKhK40mXviS34os",
+    authDomain: "thanksgiving-potluck-4977a.firebaseapp.com",
+    projectId: "thanksgiving-potluck-4977a",
+    storageBucket: "thanksgiving-potluck-4977a.firebasestorage.app",
+    messagingSenderId: "423855676052",
+    appId: "1:423855676052:web:e611c92ae56627a91f7281"
+  }
+};
+
+// Kinds of things, used for the "bringing something else" list and for anything the host adds.
+const CATS = [
+  ["main","🍖","Main dish"],["potato","🥔","Potatoes"],["salad","🥗","Salad"],["bread","🥖","Rolls & bread"],
+  ["sides","🥕","Veggies & sides"],["apps","🧀","Nibbles"],["drinks","🥂","Drinks"],["dessert","🥧","Dessert"],
+  ["supplies","🧊","Odds & ends"],["other","✨","Something else"]
+];
+const CAT = Object.fromEntries(CATS.map(([k, e, n]) => [k, { e, n }]));
+
+/* The sheet itself. For each line:
+   want   = how many sign-ups make it "covered"
+   ask    = the question shown when someone signs up (they write in their own answer)
+   ideas  = suggestions, shown as tap-to-fill chips
+   pinned = names already written in (people who told the host directly)
+   closed = no sign-up button (it's handled) */
+const NEEDS = [
+  { id:"roast", cat:"main", icon:"🥩", short:"Roast", label:"The roast", want:1, closed:true,
+    hint:"John called it. No pressure, John. (Some pressure, John.)",
+    pinned:[{ name:"John", what:"The roast" }] },
+  { id:"cod", cat:"main", icon:"🐟", short:"Cod", label:"The fish: cod", want:1, what:"The cod", verb:"I'll cook the cod",
+    hint:"Cod this year, standing in for the red snapper. Same tradition, different fish.",
+    pinned:[] },
+  { id:"potatoes", cat:"potato", icon:"🥔", short:"Potatoes", label:"Potatoes, of some kind", want:2, ask:"What kind of potatoes?",
+    hint:"Mashed, scalloped, cheesy: the potato is a generous vegetable. Two kinds would be lovely.",
+    ideas:["Mashed potatoes","Scalloped potatoes","Cheesy funeral potatoes","Garlic roasted potatoes","Twice-baked potatoes","Sweet potato casserole"] },
+  { id:"salad", cat:"salad", icon:"🥗", short:"Salad", label:"Salad, of some kind", want:2, ask:"What kind of salad?",
+    hint:"Leafy, crunchy or wobbly. Yes, Jell-O counts as a salad at this table.",
+    ideas:["Green salad","Caesar salad","Winter salad with pears and pecans","Spinach salad","Coleslaw","Fruit salad","Jell-O salad"] },
+  { id:"rolls", cat:"bread", icon:"🥖", short:"Rolls", label:"Rolls", want:2, ask:"What kind of rolls or bread?",
+    hint:"For mopping up. If you bring the rolls, bring the butter too.",
+    ideas:["Dinner rolls and butter","Crescent rolls","Hawaiian rolls","Cornbread","Garlic bread","Lefse"] },
+  { id:"sides", cat:"sides", icon:"🥕", short:"Veggies", label:"Veggies and sides", want:3, ask:"Which side are you on?",
+    hint:"Green things, orange things, things with crunchy onions on top.",
+    ideas:["Green bean casserole","Roasted Brussels sprouts","Glazed carrots","Buttered corn","Stuffing","Mac and cheese","Roasted root vegetables"] },
+  { id:"sauce", cat:"sides", icon:"🥣", short:"Gravy", label:"Gravy and sauces", want:2, ask:"Which sauce?",
+    hint:"Something rich for the roast, something lemony for the cod.",
+    ideas:["Gravy","Horseradish sauce","Lemon butter for the cod","Tartar sauce","Cranberry sauce"] },
+  { id:"apps", cat:"apps", icon:"🧀", short:"Nibbles", label:"Something to nibble", want:2, ask:"What are we nibbling?",
+    hint:"For the stretch when dinner is “ten minutes away.”",
+    ideas:["Cheese and crackers","Meat and cheese board","Shrimp cocktail","Deviled eggs","Veggie tray and dip","Spinach dip","Cocktail meatballs","Smoked trout dip"] },
+  { id:"drinks", cat:"drinks", icon:"🥂", short:"Drinks", label:"Drinks", want:3, ask:"What are we drinking?",
+    hint:"Red for the roast, white for the cod, something fizzy for the kids.",
+    ideas:["Red wine","White wine","Beer","Sparkling cider","Eggnog","Hot cocoa","Mulled wine","Pop and sparkling water","Coffee","Tom and Jerry mix"] },
+  { id:"dessert", cat:"dessert", icon:"🥧", short:"Dessert", label:"Dessert", want:3, ask:"What's for dessert?",
+    hint:"There has never once been too much dessert. Do your part.",
+    ideas:["Apple pie","Pecan pie","Christmas cookies","Fudge","Cheesecake","Yule log","Bread pudding","Peppermint bark","Ice cream","Krumkake"] },
+  { id:"odds", cat:"supplies", icon:"🧊", short:"Odds & ends", label:"Odds and ends", want:2, ask:"Which unsung hero are you?",
+    hint:"The things nobody remembers until six o'clock. Ice is the big one.",
+    ideas:["Ice","Foil and to-go containers","Extra folding chairs","A cooler","Paper napkins","Candles for the table","A board game or cards"] }
+];
+
+// Little remarks that show up as you type what you're bringing. First match wins.
+const QUIPS = [
+  [/lutefisk/i, "Absolutely not. (Fine. But you're sitting by the open window.)"],
+  [/fruit\s*cake/i, "Bold. Is it this year's, or the one from 1994?"],
+  [/jell-?o/i, "Counts as a salad here. Hold the cat food, Aunt Bethany."],
+  [/mash/i, "Show us how the piggies eat. (Not at the table, please.)"],
+  [/meat\s*loaf/i, "Meatloaf, smeatloaf, double-beatloaf."],
+  [/egg\s*nog/i, "Served in the moose mugs, naturally."],
+  [/mull|gl[oö]gg/i, "Heavy on the cinnamon, light on the cloves. Clarence approves."],
+  [/cocoa|hot chocolate/i, "Hot! Hot! Ooh, we got it!"],
+  [/coffee/i, "Congratulations! World's best cup of coffee."],
+  [/gravy/i, "We all saw what happened to the Griswolds' turkey. Thank you."],
+  [/\bham\b/i, "Hickory honey ham? The Kranks would be proud."],
+  [/turkey/i, "Carve it gently. We've seen how that can go."],
+  [/goose/i, "You were the one vote, weren't you."],
+  [/squirrel/i, "SQUIRREL!"],
+  [/cookie/i, "Put that cookie down. NOW. (Kidding. Bring four dozen.)"],
+  [/\bpies?\b/i, "The correct number of pies is one more than we have."],
+  [/fudge/i, "Guard it on the way in. Fudge has a way of vanishing."],
+  [/\bice\b/i, "Not glamorous. Deeply heroic."],
+  [/wine/i, "Red for the roast, white for the cod, either for the cook."],
+  [/butter/i, "The answer to most kitchen questions."],
+  [/green bean/i, "Crunchy onions on top or it didn't happen."],
+  [/sprout/i, "Brave. Roast them hard and nobody complains."],
+  [/lefse|krumkake/i, "Uff da. Yes, please."],
+  [/funeral|cheesy|hash\s*brown/i, "The official potato of every important occasion."],
+  [/\bmac\b|macaroni/i, "Bless this highly nutritious macaroni and cheese dinner."],
+  [/tom\s*(&|and)\s*jerry/i, "Now it's a party."],
+  [/salad/i, "Something green on the table. Thank you for your service."],
+  [/chair/i, "The good chairs go fast. Hero move."],
+  [/beer/i, "Somebody has to keep the cook company."],
+  [/roll/i, "You can never have too many. They are also not for throwing."],
+  [/cheese/i, "A cheese board is just a salad for people who know what they want."],
+  [/nothing|my appetite|myself/i, "Bold strategy. Maybe also ice?"]
+];
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const clean = (s, max) => String(s ?? "").replace(/\s+/g, " ").trim().slice(0, max);
+const norm = s => clean(s, 80).toLowerCase();
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const ls = { get(k){ try { return localStorage.getItem(k) } catch { return null } }, set(k, v){ try { localStorage.setItem(k, v) } catch {} } };
+const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+const ms = t => t && typeof t.toMillis === "function" ? t.toMillis() : (typeof t === "number" ? t : Date.now());
+const hash = s => { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
+const initials = s => String(s).trim().split(/\s+/).filter(w => /[a-z0-9]/i.test(w)).slice(0, 2).map(w => w[0].toUpperCase()).join("") || "?";
+const ORN = ["#a81f2a","#1f5a41","#b9791a","#2f6f8f","#7a3b69","#b0532a"];
+const INKS = ["#1d4e89","#2a2320","#1f5a41","#8a1620","#5b3a82","#0f5c66"];
+const ornFor = s => ORN[hash(norm(s)) % ORN.length];
+const inkFor = s => INKS[hash(norm(s)) % INKS.length];
+
+// Everyone who RSVPs gets an official title for the evening.
+const RANKS = ["Keeper","Grand Marshal","Deputy Inspector","Chief","Minister","Commissioner","Ambassador","Guardian","Director","High Steward","Captain","Supervisor"];
+const REALMS = ["of the Gravy Boat","of Second Helpings","of the Good Chairs","of Whipped Cream","of the Cookie Tin","of Leftover Logistics","of the Butter Dish","of Pie Quality Control","of the Kids' Table","of Post-Dinner Naps","of Carol Volume","of the Last Dinner Roll","of Dish Duty Avoidance","of Cocoa Operations"];
+const titleFor = name => { const h = hash(norm(name)); return `${RANKS[h % RANKS.length]} ${REALMS[(h >>> 5) % REALMS.length]}`; };
+
+function toast(msg){
+  const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 3600);
+}
+function banner(msg){ const b = $("#banner"); b.textContent = msg; b.hidden = !msg; }
+function fail(e){
+  console.error(e);
+  const code = e?.code || "";
+  if (code.includes("permission-denied")) toast("That one isn't yours to change.");
+  else toast("Couldn't save that. Check your connection and try again.");
+}
+function listenFail(e){
+  console.error(e);
+  banner((e?.code || "").includes("permission-denied")
+    ? "The sign-up sheet isn't unlocked yet. If this is still here in a few minutes, text the host."
+    : "Can't reach the sign-up sheet right now. Check your connection and reload.");
+}
+const openSheet = id => $(id).classList.add("open");
+const closeSheet = id => $(id).classList.remove("open");
+function confirmSheet(text, yes = "Yes"){
+  return new Promise(res => {
+    $("#confirmText").textContent = text; $("#confirmYes").textContent = yes;
+    openSheet("#confirmModal");
+    const done = v => { closeSheet("#confirmModal"); $("#confirmYes").onclick = $("#confirmNo").onclick = null; res(v); };
+    $("#confirmYes").onclick = () => done(true); $("#confirmNo").onclick = () => done(false);
+  });
+}
+function flash(el){ if (!el) return; el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
+function jumpTo(el){ if (!el) return; el.scrollIntoView({ behavior:"smooth", block:"center" }); flash(el); }
+
+/* ---------- shared state (the store arrives at the bottom) ---------- */
+let store = null;
+let guests = [], brings = [], extraNeeds = [];
+let status = "yes", size = 1;
+let activeId = ls.get("eve.active") || "";
+const uid = () => store?.uid ?? null;
+const isHost = () => !!store?.isHost;
+const canEdit = owner => isHost() || (!!uid() && owner === uid());
+
+/* ---------- households (all owned by this device) ---------- */
+// A household is one RSVP line. One phone can look after several (say, for Grandma).
+// status "none" = signed up for a dish but hasn't RSVP'd yet.
+const myHH = () => uid() ? guests.filter(g => g.owner === uid()).sort((a, b) => ms(a.created) - ms(b.created)) : [];
+const active = () => { const l = myHH(); return l.find(g => g.id === activeId) || l[0] || null; };
+function setActive(id){ activeId = id; ls.set("eve.active", id); renderAll(); }
+const whoOf = b => guests.find(g => g.id === b.hh)?.name || b.name;
+
+let nameResolver = null, nameMode = "add", nameTarget = null, formKey = null;
+function openNameSheet(mode, target){
+  nameMode = mode; nameTarget = target || null;
+  const first = !myHH().length;
+  $("#nameH").textContent = mode === "rename" ? "Rename household" : first ? "Who do we thank?" : "Add another household";
+  $("#nameP").textContent = mode === "rename" ? "This changes the name everywhere on the page."
+    : first ? "Your name goes next to whatever you bring."
+    : "For family who aren't in the group text. You can RSVP and sign up for them from this phone.";
+  $("#nameInput").value = mode === "rename" ? target.name : (first ? clean($("#rsvpName").value, 60) : "");
+  $("#nameInput").placeholder = first ? "Your name" : "e.g. Grandma & Grandpa";
+  openSheet("#nameModal"); setTimeout(() => $("#nameInput").focus(), 50);
+  return new Promise(res => { nameResolver = res; });
+}
+async function addHousehold(name, data = {}){
+  const id = await store.addGuest({ name, status:"none", size:1, ...data });
+  setActive(id); return id;
+}
+// Returns the household you're signing up as, asking for a name first if there isn't one yet.
+async function ensureActive(){
+  if (!uid()) { toast("Still connecting. Try again in a second."); return null; }
+  const a = active(); if (a) return a;
+  const name = await openNameSheet("add"); if (!name) return null;
+  return guests.find(g => g.id === activeId) || { id: activeId, name, status:"none", size:1 };
+}
+$("#nameForm").addEventListener("submit", async e => {
+  e.preventDefault(); const v = clean($("#nameInput").value, 60); if (!v) return;
+  closeSheet("#nameModal");
+  const res = nameResolver; nameResolver = null;
+  try {
+    if (nameMode === "rename") await store.updateGuest(nameTarget.id, { name: v });
+    else await addHousehold(v);
+    res?.(v);
+  } catch (err) { fail(err); res?.(null); }
+});
+$("#nameCancel").onclick = () => { closeSheet("#nameModal"); nameResolver?.(null); nameResolver = null; };
+
+function paintName(){
+  const a = active(), n = myHH().length;
+  $("#youName").textContent = a ? a.name : "a guest";
+  $("#changeName").textContent = !a ? "Set name" : n > 1 ? "Switch" : "Edit";
+  $("#hhWrap").hidden = n < 2;
+  $("#hhBar").innerHTML = myHH().map(g => `<button type="button" class="hhchip" data-act-as="${esc(g.id)}" aria-pressed="${!!a && g.id === a.id}">${esc(g.name)}</button>`).join("")
+    + `<button type="button" class="hhchip add" data-add-hh="1">+ Another household</button>`;
+  $("#addHHBtn").hidden = n >= 2;
+  // Only reset the RSVP form when the household you're acting as changes,
+  // so other people's live updates don't wipe what you're typing.
+  const key = a ? `${a.id}|${a.name}|${a.status}|${a.size}` : "none";
+  if (key !== formKey) {
+    formKey = key;
+    if (a) $("#rsvpName").value = a.name;
+    setStatus(a && a.status !== "none" ? a.status : "yes"); setSize(a?.size || 1);
+  }
+  $("#rsvpBtn").textContent = a && a.status !== "none" ? "Update RSVP" : "Save RSVP";
+  if ($("#hhModal").classList.contains("open")) paintHHList();
+}
+function paintHHList(){
+  const a = active();
+  const label = s => ({ yes:"Coming", maybe:"Maybe", no:"Can't make it", none:"No RSVP yet" })[s] || "";
+  $("#hhList").innerHTML = myHH().map(g => `<li class="${a && g.id === a.id ? "on" : ""}">
+      <span class="nm">${esc(g.name)}<small>${label(g.status)}${g.status === "yes" || g.status === "maybe" ? ` · party of ${g.size || 1}` : ""}${a && g.id === a.id ? " · signing up as" : ""}</small></span>
+      ${a && g.id === a.id ? "" : `<button class="btn sm" type="button" data-act-as="${esc(g.id)}">Use</button>`}
+      <button class="ico" type="button" data-rename-hh="${esc(g.id)}" aria-label="Rename ${esc(g.name)}">✎</button>
+      <button class="ico" type="button" data-del-guest="${esc(g.id)}" aria-label="Remove ${esc(g.name)}">✕</button>
+    </li>`).join("") || `<li><span class="nm">No households yet<small>Add yourself first.</small></span></li>`;
+}
+$("#changeName").onclick = () => { if (!myHH().length) return ensureActive(); paintHHList(); openSheet("#hhModal"); };
+$("#hhDone").onclick = () => closeSheet("#hhModal");
+$("#hhAdd").onclick = async () => { closeSheet("#hhModal"); if (uid()) await openNameSheet("add"); };
+$("#addHHBtn").onclick = async () => { if (!myHH().length) { if (!await ensureActive()) return; } await openNameSheet("add"); };
+
+/* ---------- the numbers ---------- */
+const allNeeds = () => [
+  ...NEEDS,
+  ...extraNeeds.slice().sort((a, b) => ms(a.created) - ms(b.created)).map(n => {
+    const cat = CAT[n.cat] ? n.cat : "other";
+    return { id:n.id, cat, icon:CAT[cat].e, short:clean(n.label, 14), label:n.label, hint:n.hint || "Added by the host.", want:1, what:n.label, hostAdded:true };
+  })
+];
+const entriesFor = n => [
+  ...(n.pinned || []).map((p, i) => ({ id:"pin" + i, pinned:true, what:p.what, name:p.name, qty:"" })),
+  ...brings.filter(b => b.need === n.id).sort((a, b) => ms(a.created) - ms(b.created))
+];
+function needState(n){ const c = entriesFor(n).length; return c >= n.want ? "full" : c ? "partial" : "open"; }
+function headcount(){
+  return {
+    coming: guests.filter(g => g.status === "yes").reduce((a, g) => a + (g.size || 1), 0),
+    maybe:  guests.filter(g => g.status === "maybe").reduce((a, g) => a + (g.size || 1), 0)
+  };
+}
+
+/* ---------- drawing ---------- */
+function renderStats(){
+  const { coming, maybe } = headcount(), needs = allNeeds(), st = needs.map(needState);
+  const full = st.filter(x => x === "full").length, part = st.filter(x => x === "partial").length, open = st.filter(x => x === "open").length;
+  $("#sComing").textContent = coming; $("#sMaybe").textContent = maybe; $("#sDishes").textContent = `${full}/${needs.length}`;
+  $("#pBar").style.width = ((full + part * 0.5) / needs.length * 100) + "%";
+  const bits = [];
+  if (open) bits.push(`${open} still wide open`);
+  if (part) bits.push(`${part} could use one more`);
+  $("#pText").textContent = full === needs.length ? "Every line has a name on it. Extras are still welcome below." : bits.join(" · ");
+}
+
+function renderGuests(){
+  const a = active();
+  let html = "";
+  for (const [k, t] of [["yes","Coming"],["maybe","Maybe"],["no","Can't make it"]]) {
+    const list = guests.filter(g => g.status === k).sort((x, y) => x.name.localeCompare(y.name));
+    if (!list.length) continue;
+    const ppl = list.reduce((s, g) => s + (g.size || 1), 0);
+    html += `<div class="groupT">${t} · ${plural(ppl, "person", "people")}</div><ul class="glist">` + list.map(g => {
+      const mineTag = g.owner === uid() ? (a && g.id === a.id ? " · you" : ` · <button class="link" type="button" data-act-as="${esc(g.id)}">edit</button>`) : "";
+      const sub = k === "no" ? "Will be missed. Leftovers will be discussed." : `party of ${g.size || 1} · ${esc(titleFor(g.name))}`;
+      return `<li>
+        <span class="orn" style="background:${ornFor(g.name)}" aria-hidden="true">${esc(initials(g.name))}</span>
+        <span class="nm">${esc(g.name)}<small>${sub}${mineTag}</small></span>
+        <span class="pill ${k}">${k === "yes" ? "✓" : k === "maybe" ? "?" : "✕"}</span>
+        ${canEdit(g.owner) ? `<button class="ico" type="button" data-del-guest="${esc(g.id)}" aria-label="Remove ${esc(g.name)}">✕</button>` : ""}
+      </li>`;
+    }).join("") + `</ul>`;
+  }
+  $("#guestList").innerHTML = html || `<div class="empty">No RSVPs yet. Somebody has to go first.</div>`;
+}
+
+function renderTable(){
+  const { coming, maybe } = headcount(), MAX = 24;
+  const yes = Math.min(coming, MAX), may = Math.min(maybe, MAX - yes);
+  const seats = [...Array(yes).fill("yes"), ...Array(may).fill("maybe")], half = Math.ceil(seats.length / 2);
+  const plates = l => l.map(s => `<span class="seat ${s}"></span>`).join("");
+  $("#seatsTop").innerHTML = plates(seats.slice(0, half)); $("#seatsBot").innerHTML = plates(seats.slice(half));
+  const needs = allNeeds();
+  $("#dishes").innerHTML = needs.map(n => {
+    const st = needState(n), word = st === "full" ? "covered" : st === "partial" ? "partly covered" : "still needed";
+    return `<button type="button" class="dish" data-jump="${esc(n.id)}" data-state="${st}" aria-label="${esc(n.label)}: ${word}"><i><span>${n.icon}</span></i><span>${esc(n.short)}</span></button>`;
+  }).join("");
+  const open = needs.filter(n => needState(n) === "open");
+  let cap = coming ? `${plural(coming, "place", "places")} set` : "No places set yet";
+  if (maybe) cap += `, ${maybe} more hovering by the door`;
+  if (coming + maybe > MAX) cap += " (the rest are at the card table)";
+  cap += ". ";
+  cap += !open.length ? "Every dish has a taker. This table is going to groan."
+    : open.length === 1 ? `Only the ${open[0].short.toLowerCase()} spot is still empty.`
+    : `${open.length} empty spots on the table.`;
+  $("#tableCap").textContent = cap;
+}
+
+function lineHTML(e, showCat){
+  const own = !e.pinned && e.owner === uid(), who = e.pinned ? e.name : whoOf(e);
+  const ctl = e.pinned ? "" : own
+    ? `<button class="ico" type="button" data-edit-bring="${esc(e.id)}" aria-label="Change ${esc(e.what)}">✎</button><button class="ico" type="button" data-del-bring="${esc(e.id)}" aria-label="Remove ${esc(e.what)}">✕</button>`
+    : isHost() ? `<button class="ico" type="button" data-del-bring="${esc(e.id)}" aria-label="Remove ${esc(e.what)}">✕</button>` : "";
+  const cat = showCat ? `${(CAT[e.cat] || CAT.other).e} ` : "";
+  return `<li><span class="hand" style="color:${inkFor(who)}">${cat}${esc(e.what)}${e.qty ? ` <span class="qty">(${esc(e.qty)})</span>` : ""} <span class="by">– ${esc(who)}</span></span>${ctl}</li>`;
+}
+function needRow(n){
+  const es = entriesFor(n), st = needState(n);
+  const stamp = st === "open" ? "Needed" : st === "partial" ? `${es.length} of ${n.want}` : "Covered";
+  const blanks = n.closed ? 0 : Math.max(0, n.want - es.length);
+  const lines = es.map(e => lineHTML(e)).join("") + Array.from({ length: blanks }, (_, i) => `<li class="blank">${i === 0 ? "your name here" : ""}</li>`).join("");
+  const act = n.closed ? "" : `<div class="acts"><button type="button" class="btn sm ${st === "full" ? "ghost" : ""}" data-bring="${esc(n.id)}">${st === "full" ? "＋ Bring more anyway" : "＋ " + esc(n.verb || "I'll bring some")}</button></div>`;
+  const hostX = n.hostAdded && isHost() ? `<button class="ico" type="button" data-del-need="${esc(n.id)}" aria-label="Take ${esc(n.label)} off the sheet">✕</button>` : "";
+  return `<li class="need" data-row="${esc(n.id)}">
+    <div class="needTop"><span class="needIco" aria-hidden="true">${n.icon}</span><span class="needLbl"><b>${esc(n.label)}</b><small>${esc(n.hint || "")}</small></span><span class="stamp ${st}">${stamp}</span>${hostX}</div>
+    <ul class="lines">${lines}</ul>${act}</li>`;
+}
+function renderSheet(){
+  $("#needList").innerHTML = allNeeds().map(needRow).join("");
+  const extras = brings.filter(b => b.need === "extra").sort((a, b) => ms(a.created) - ms(b.created));
+  $("#extraList").innerHTML = extras.length ? `<ul class="lines" style="margin-left:0">${extras.map(e => lineHTML(e, true)).join("")}</ul>` : `<div class="empty" style="margin-top:0">Nothing extra yet. Surprise us.</div>`;
+  renderStats(); renderTable();
+}
+function renderBoard(){
+  const top = guests.filter(g => g.score > 0).sort((a, b) => b.score - a.score).slice(0, 5), a = active();
+  $("#board").innerHTML = top.map(g => `<li>${esc(g.name)} <span>· ${g.score}</span></li>`).join("");
+  $("#rushWho").textContent = (a ? `Playing as ${a.name}. ` : "RSVP first and your best score goes on the family board. ")
+    + (top.length ? "Family high scores:" : "No scores on the family board yet.");
+}
+function renderHost(){
+  $("#hostCard").hidden = !isHost();
+  const line = $("#hostLine");
+  if (store?.practice) line.innerHTML = isHost() ? `Pretend host mode · <button type="button" class="link" id="hostOut">Leave</button>` : `<button type="button" class="link" id="hostBtn">Host sign-in (pretend)</button>`;
+  else if (isHost()) line.innerHTML = `Signed in with Google · <button type="button" class="link" id="hostOut">Sign out</button>`;
+  else line.innerHTML = `<button type="button" class="link" id="hostBtn">Host sign-in</button>`;
+  $("#hostBtn")?.addEventListener("click", () => store?.hostSignIn().catch(fail));
+  $("#hostOut")?.addEventListener("click", () => store?.hostSignOut().catch(fail));
+}
+function renderAll(){ paintName(); renderGuests(); renderSheet(); renderBoard(); renderHost(); }
+
+/* ---------- the plate in the header counts the days ---------- */
+const params = new URLSearchParams(location.search);
+const onMyComputer = location.protocol === "file:" || ["localhost", "127.0.0.1", ""].includes(location.hostname);
+const now = (() => { const t = onMyComputer && params.get("today"); const d = t ? new Date(t + "T12:00:00") : new Date(); return isNaN(d) ? new Date() : d; })();
+const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+{
+  const d = Math.round((new Date(...CONFIG.eve) - today) / 864e5), num = $("#plateNum"), cap = $("#plateCap");
+  const word = (w, c) => { num.textContent = w; num.setAttribute("font-size", "30"); num.setAttribute("y", "68"); cap.textContent = c; cap.setAttribute("y", "84"); };
+  if (d > 1) { num.textContent = d; cap.textContent = "DAYS TO GO"; }
+  else if (d === 1) { num.textContent = "1"; cap.textContent = "DAY TO GO"; }
+  else if (d === 0) word("Today", "COME HUNGRY");
+  else word("Yum", "THANKS FOR COMING");
+}
+
+/* ---------- RSVP ---------- */
+function setStatus(v){ status = v; $$(".seg button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.status === v))); }
+$$(".seg button").forEach(b => b.addEventListener("click", () => setStatus(b.dataset.status)));
+const setSize = v => { size = Math.max(1, Math.min(20, v)); $("#sizeOut").textContent = size; };
+$("#sizeDown").onclick = () => setSize(size - 1); $("#sizeUp").onclick = () => setSize(size + 1);
+$("#rsvpName").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); e.target.blur(); } });
+
+$("#rsvpForm").addEventListener("submit", async e => {
+  e.preventDefault(); if (!uid()) return toast("Still connecting. Try again in a second.");
+  const name = clean($("#rsvpName").value, 60); if (!name) return;
+  try {
+    const a = active();
+    if (a) await store.updateGuest(a.id, { name, status, size });
+    else await addHousehold(name, { status, size });
+    toast(status === "yes" ? `You're on the list. Tonight you are the ${titleFor(name)}.`
+      : status === "maybe" ? "Maybe it is. We'll keep a chair warm."
+      : "We'll miss you. The leftovers will ask about you.");
+  } catch (err) { fail(err) }
+});
+
+/* ---------- signing up for things ---------- */
+let bringCtx = null;
+function paintQuip(){
+  if (!bringCtx) return;
+  const v = norm($("#bringWhat").value), q = $("#bringQuip");
+  if (v.length < 3) { q.textContent = ""; return; }
+  const twin = bringCtx.need && entriesFor(bringCtx.need).find(x => x.id !== bringCtx.existing?.id && (norm(x.what) === v || (v.length > 4 && (norm(x.what).includes(v) || v.includes(norm(x.what))))));
+  if (twin) { q.textContent = `Heads up: ${twin.pinned ? twin.name : whoOf(twin)} is already bringing ${twin.what.toLowerCase()}. Two is fine. Just so you know.`; return; }
+  const hit = QUIPS.find(([re]) => re.test(v)); q.textContent = hit ? hit[1] : "";
+}
+function openBring(need, existing, preset){
+  const a = active(); if (!a) return;
+  bringCtx = { need, existing: existing || null };
+  $("#bringH").textContent = need ? (need.ask || need.label) : "What are you bringing?";
+  const others = need ? entriesFor(need).filter(x => x.id !== existing?.id) : [];
+  $("#bringSoFar").textContent = !need ? "" : others.length
+    ? `Already on the sheet: ${others.map(x => `${x.what} (${x.pinned ? x.name : whoOf(x)})`).join(", ")}.`
+    : "Nobody has signed up for this yet. You'd be first.";
+  $("#bringSoFar").hidden = !need;
+  const ideas = need?.ideas || [];
+  $("#bringIdeas").innerHTML = ideas.map(i => `<button type="button" class="chip" data-idea="${esc(i)}">${esc(i)}</button>`).join("");
+  $("#bringIdeas").hidden = !ideas.length;
+  $("#bringWhat").value = existing ? existing.what : (preset || need?.what || "");
+  $("#bringWhat").placeholder = ideas.length ? "Or write in your own" : "Write it in";
+  $("#bringQty").value = existing?.qty || "";
+  $("#bringAs").textContent = a.name;
+  $("#bringSave").textContent = existing ? "Update" : "Put me down";
+  paintQuip(); openSheet("#bringModal");
+  if (!$("#bringWhat").value) setTimeout(() => $("#bringWhat").focus(), 50);
+}
+$("#bringWhat").addEventListener("input", paintQuip);
+$("#bringCancel").onclick = () => { closeSheet("#bringModal"); bringCtx = null; };
+$("#bringForm").addEventListener("submit", async e => {
+  e.preventDefault(); if (!bringCtx) return;
+  const what = clean($("#bringWhat").value, 60), qty = clean($("#bringQty").value, 40); if (!what) return;
+  const { need, existing } = bringCtx; closeSheet("#bringModal"); bringCtx = null;
+  try {
+    if (existing) { await store.updateBring(existing.id, { what, qty }); toast("Updated. The sheet has been corrected in pen."); return; }
+    const a = active(); if (!a) return;
+    await store.addBring({ need: need.id, what, qty, cat: need.cat, hh: a.id, name: a.name });
+    showGot(what, need.id);
+  } catch (err) { fail(err) }
+});
+
+let gotRow = null;
+function showGot(what, needId){
+  const { coming, maybe } = headcount(), a = active();
+  gotRow = needId;
+  $("#gotItem").textContent = what.toLowerCase() + "!";
+  $("#gotComing").textContent = coming; $("#gotMaybe").textContent = maybe;
+  const notes = [];
+  if (!coming && !maybe) notes.push("Nobody has RSVP'd yet, so check back closer to the day.");
+  const needsRsvp = a && a.status === "none";
+  if (needsRsvp) notes.push("One more thing: you haven't RSVP'd yet.");
+  $("#gotNote").hidden = !notes.length; $("#gotNote").textContent = notes.join(" ");
+  $("#gotRsvp").hidden = !needsRsvp;
+  openSheet("#gotModal");
+}
+$("#gotOk").onclick = () => { closeSheet("#gotModal"); flash(document.querySelector(`[data-row="${gotRow}"]`)); };
+$("#gotRsvp").onclick = () => { closeSheet("#gotModal"); jumpTo($("#rsvpCard")); };
+
+$("#extraCat").innerHTML = $("#needCat").innerHTML = CATS.map(([k, e, n]) => `<option value="${k}">${e} ${n}</option>`).join("");
+$("#extraCat").value = "other"; $("#needCat").value = "sides";
+$("#extraForm").addEventListener("submit", async e => {
+  e.preventDefault(); if (!uid()) return toast("Still connecting. Try again in a second.");
+  const what = clean($("#extraLabel").value, 60); if (!what) return;
+  const a = await ensureActive(); if (!a) return;
+  try {
+    await store.addBring({ need:"extra", what, qty:"", cat: $("#extraCat").value, hh: a.id, name: a.name });
+    $("#extraLabel").value = ""; $("#extraLabel").blur();
+    const hit = QUIPS.find(([re]) => re.test(what)); toast(hit ? hit[1] : "Added. Thank you!");
+  } catch (err) { fail(err) }
+});
+$("#needForm").addEventListener("submit", async e => {
+  e.preventDefault(); const label = clean($("#needLabel").value, 60); if (!label) return;
+  try { await store.addNeed({ label, hint: clean($("#needHint").value, 80), cat: $("#needCat").value }); $("#needLabel").value = ""; $("#needHint").value = ""; toast("Added to the sheet."); } catch (err) { fail(err) }
+});
+
+/* ---------- the Dish-O-Matic ---------- */
+let reelPick = null;
+$("#spinBtn").addEventListener("click", () => {
+  const withIdeas = allNeeds().filter(n => !n.closed && (n.ideas || []).length);
+  const open = withIdeas.filter(n => needState(n) !== "full"), pool = open.length ? open : withIdeas;
+  const need = pick(pool), taken = entriesFor(need).map(x => norm(x.what));
+  const fresh = need.ideas.filter(i => !taken.includes(norm(i))), idea = pick(fresh.length ? fresh : need.ideas);
+  const all = withIdeas.flatMap(n => n.ideas);
+  $("#reel").hidden = false; $("#reelTake").disabled = true; $("#reelNeed").textContent = "Thinking…";
+  let i = 0; clearInterval(reelPick?.timer);
+  const timer = setInterval(() => {
+    if (++i < 12) { $("#reelIdea").textContent = pick(all); return; }
+    clearInterval(timer);
+    $("#reelIdea").textContent = idea; $("#reelNeed").textContent = `for “${need.label}”`; $("#reelTake").disabled = false;
+    $("#spinBtn").textContent = "Pick again";
+  }, 70);
+  reelPick = { need, idea, timer };
+});
+$("#reelTake").addEventListener("click", async () => {
+  if (!reelPick) return;
+  const a = await ensureActive(); if (!a) return;
+  openBring(reelPick.need, null, reelPick.idea);
+});
+
+/* ---------- copy the list ---------- */
+function listText(){
+  const { coming, maybe } = headcount(), out = ["Christmas Eve Dinner · Thursday, December 24", `Coming: ${coming}${maybe ? ` (plus ${maybe} maybe)` : ""}`, ""];
+  const fmt = x => `${x.what}${x.qty ? ` (${x.qty})` : ""} – ${x.pinned ? x.name : whoOf(x)}`;
+  for (const n of allNeeds()) {
+    const es = entriesFor(n), name = n.hostAdded ? n.label : n.short;
+    out.push(`${name}: ${es.length ? es.map(x => norm(x.what) === norm(n.what || n.label) ? (x.pinned ? x.name : whoOf(x)) : fmt(x)).join("; ") : "STILL NEEDED"}`);
+  }
+  const extras = brings.filter(b => b.need === "extra");
+  if (extras.length) out.push("", "Also coming: " + extras.map(fmt).join("; "));
+  const yes = guests.filter(g => g.status === "yes").map(g => `${g.name} (${g.size || 1})`);
+  if (yes.length) out.push("", "Who's coming: " + yes.join(", "));
+  return out.join("\n");
+}
+$("#copyBtn").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(listText()); toast("Copied. Paste it into the group text."); }
+  catch { toast("Couldn't copy from this browser. Press and hold the page to select it instead."); }
+});
+
+/* ---------- every other button ---------- */
+document.addEventListener("click", async e => {
+  const t = e.target.closest("button"); if (!t) return;
+  const d = t.dataset;
+  try {
+    if (d.bring) {
+      const need = allNeeds().find(n => n.id === d.bring); if (!need) return;
+      const a = await ensureActive(); if (!a) return;
+      openBring(need);
+    } else if (d.idea) {
+      $("#bringWhat").value = d.idea; paintQuip();
+    } else if (d.editBring) {
+      const b = brings.find(x => x.id === d.editBring); if (!b) return;
+      if (b.hh && b.hh !== active()?.id && myHH().some(g => g.id === b.hh)) setActive(b.hh);
+      openBring(allNeeds().find(n => n.id === b.need) || null, b);
+    } else if (d.delBring) {
+      const b = brings.find(x => x.id === d.delBring); if (!b) return;
+      if (await confirmSheet(`Take “${b.what}” (${whoOf(b)}) off the sheet?`, "Remove")) await store.deleteBring(b.id);
+    } else if (d.delNeed) {
+      const n = extraNeeds.find(x => x.id === d.delNeed); if (!n) return;
+      const ids = brings.filter(b => b.need === n.id).map(b => b.id);
+      if (await confirmSheet(`Take “${n.label}” off the sheet${ids.length ? `, along with ${plural(ids.length, "sign-up", "sign-ups")}` : ""}?`, "Remove")) await store.deleteNeed(n.id, ids);
+    } else if (d.jump) {
+      jumpTo(document.querySelector(`[data-row="${d.jump}"]`));
+    } else if (d.actAs) {
+      setActive(d.actAs); closeSheet("#hhModal");
+      toast(`Now signing up as ${guests.find(g => g.id === d.actAs)?.name}`);
+      if (t.classList.contains("link")) $("#rsvpForm").scrollIntoView({ behavior:"smooth", block:"center" });
+    } else if (d.addHh) {
+      if (uid()) await openNameSheet("add");
+    } else if (d.renameHh) {
+      const g = guests.find(x => x.id === d.renameHh); if (g) { closeSheet("#hhModal"); await openNameSheet("rename", g); }
+    } else if (d.delGuest) {
+      const g = guests.find(x => x.id === d.delGuest); if (!g) return;
+      const ids = brings.filter(b => b.hh === g.id).map(b => b.id);
+      closeSheet("#hhModal");
+      if (await confirmSheet(`Remove ${g.name}?${ids.length ? ` This also takes ${plural(ids.length, "thing", "things")} they signed up for off the sheet.` : ""}`, "Remove")) {
+        await store.deleteGuest(g.id, ids);
+        if (g.id === activeId) { activeId = ""; ls.set("eve.active", ""); }
+      }
+    }
+  } catch (err) { fail(err) }
+});
+
+/* ---------- four little doors ---------- */
+const DOORS = [
+  { d:21, html:`<h3>Four days to go</h3><p><b>Today's only job:</b> RSVP. That's it. That's the whole job.</p><p>Dinner math: 1 roast + 1 cod + (potatoes × 2) = nobody goes home hungry. Show your work by signing up for something.</p>` },
+  { d:22, html:`<h3>Three days to go</h3><p><b>Kitchen wisdom:</b> the butter comes out of the fridge the night before. Cold butter on a warm roll is a tragedy in two acts.</p><p>Bonus wisdom: whoever brings the ice is never asked to do dishes. That isn't a rule. It should be.</p>` },
+  { d:23, html:`<h3>Tomorrow!</h3><p><b>Name that carol.</b> Tap each one to check your answer.</p><div class="carols"><details><summary>🔔🔔🪨</summary>Jingle Bell Rock</details><details><summary>🤫🌃</summary>Silent Night</details><details><summary>🥁👦</summary>The Little Drummer Boy</details><details><summary>🦌🔴👃</summary>Rudolph the Red-Nosed Reindeer</details><details><summary>🎄🪨🎸</summary>Rockin' Around the Christmas Tree</details></div>` },
+  { d:24, html:`<h3>It's today!</h3><p>Wear the stretchy pants. If you signed up for ice, this is your moment.</p><p>See you at the table.</p>` }
+];
+const dayNum = now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate();
+const seenDoors = new Set((ls.get("eve.doors") || "").split(",").filter(Boolean));
+function paintDoors(openD){
+  $("#doors").innerHTML = DOORS.map(o => {
+    const unlocked = dayNum >= 20261200 + o.d, s = !unlocked ? "locked" : seenDoors.has(String(o.d)) ? "seen" : "new";
+    return `<button type="button" class="door" data-door="${o.d}" data-s="${s}" aria-expanded="${openD === o.d}" aria-label="Door for December ${o.d}${unlocked ? "" : ", still locked"}">${o.d}<small>${unlocked ? (s === "new" ? "open me" : "opened") : "locked"}</small></button>`;
+  }).join("");
+}
+$("#doors").addEventListener("click", e => {
+  const b = e.target.closest(".door"); if (!b) return;
+  const o = DOORS.find(x => x.d === +b.dataset.door), body = $("#doorBody");
+  if (b.dataset.s === "locked") { toast(`No peeking. That door opens on the ${o.d}${({ 21:"st", 22:"nd", 23:"rd" })[o.d] || "th"}.`); return; }
+  if (b.getAttribute("aria-expanded") === "true") { body.hidden = true; paintDoors(); return; }
+  seenDoors.add(String(o.d)); ls.set("eve.doors", [...seenDoors].join(","));
+  body.innerHTML = o.html; body.hidden = false; paintDoors(o.d);
+});
+paintDoors();
+
+/* ---------- Second Helpings ---------- */
+const RUSH = { secs:30, kinds:[["🥔",1,20],["🥖",1,20],["🥗",1,14],["🥧",2,14],["🐟",2,11],["🥩",3,8],["🧦",-2,10],["🧱",-3,7]] };
+const rushTotal = RUSH.kinds.reduce((s, k) => s + k[2], 0);
+const rush = { on:false, score:0, items:[], x:0, w:0, h:0, t0:0, last:0, next:0 };
+const BEST = "eve.best.";
+$("#rushBest").textContent = +ls.get(BEST + "rush") || 0;
+function postScore(score){
+  const prev = +ls.get(BEST + "rush") || 0;
+  if (score > prev) { ls.set(BEST + "rush", String(score)); $("#rushBest").textContent = score; }
+  const a = active();
+  if (!a) return score > prev && score > 0 ? " A new personal best. RSVP and it goes on the family board." : "";
+  if (score > (a.score || 0)) { store.updateGuest(a.id, { score }).catch(fail); return ` That's a new high for ${a.name}. Up on the board it goes.`; }
+  return "";
+}
+function rushPlate(x){
+  rush.x = Math.max(28, Math.min(rush.w - 28, x));
+  $("#plateP").style.transform = `translateX(${rush.x - 28}px)`;
+}
+function rushStart(){
+  const area = $("#rush"), r = area.getBoundingClientRect();
+  rush.items.forEach(i => i.el.remove());
+  Object.assign(rush, { on:true, score:0, items:[], w:r.width, h:r.height, t0:performance.now(), last:performance.now(), next:0 });
+  rushPlate(rush.w / 2);
+  area.classList.add("on"); $("#rushMsg").textContent = ""; $("#rushScore").textContent = 0; $("#rushStart").disabled = true;
+  requestAnimationFrame(rushFrame);
+}
+function rushFrame(t){
+  if (!rush.on) return;
+  const dt = Math.min(50, t - rush.last) / 1000, el = (t - rush.t0) / 1000, left = RUSH.secs - el;
+  rush.last = t; $("#rushTime").textContent = Math.max(0, Math.ceil(left));
+  if (t >= rush.next) {
+    let r = Math.random() * rushTotal; const kind = RUSH.kinds.find(k => (r -= k[2]) < 0) || RUSH.kinds[0];
+    const node = document.createElement("span"); node.className = "drop"; node.textContent = kind[0]; $("#rush").appendChild(node);
+    rush.items.push({ el:node, pts:kind[1], x:20 + Math.random() * (rush.w - 40), y:-34, v:120 + el * 5 + Math.random() * 70 });
+    rush.next = t + Math.max(300, 780 - el * 14) + Math.random() * 180;
+  }
+  const plateY = rush.h - 52;
+  for (const it of [...rush.items]) {
+    it.y += it.v * dt; it.el.style.transform = `translate(${it.x - 16}px,${it.y}px)`;
+    const caught = it.y >= plateY - 22 && it.y <= plateY + 10 && Math.abs(it.x - rush.x) < 36;
+    if (caught) {
+      rush.score = Math.max(0, rush.score + it.pts); $("#rushScore").textContent = rush.score;
+      const p = $("#plateP"); p.classList.remove("hit", "ouch"); void p.offsetWidth; p.classList.add(it.pts > 0 ? "hit" : "ouch");
+    }
+    if (caught || it.y > rush.h + 10) { it.el.remove(); rush.items.splice(rush.items.indexOf(it), 1); }
+  }
+  if (left <= 0) return rushStop();
+  requestAnimationFrame(rushFrame);
+}
+function rushStop(quiet){
+  if (!rush.on) return;
+  rush.on = false; rush.items.forEach(i => i.el.remove()); rush.items = [];
+  $("#rush").classList.remove("on"); $("#rushStart").disabled = false; $("#rushStart").textContent = "Go back for more";
+  if (quiet) { $("#rushMsg").textContent = "Dinner is about to be served. From above."; return; }
+  const s = rush.score;
+  const verdict = s >= 40 ? "Buffet legend. That plate never stood a chance." : s >= 25 ? "A heroic plate. Structural integrity questionable." : s >= 10 ? "Respectable. And there's still room for pie." : "You mostly caught socks, didn't you.";
+  $("#rushMsg").textContent = `Time! You piled up ${s}. ${verdict}${postScore(s)}`;
+}
+$("#rushStart").addEventListener("click", rushStart);
+const rushMove = e => { if (!rush.on) return; rushPlate(e.clientX - $("#rush").getBoundingClientRect().left); };
+$("#rush").addEventListener("pointerdown", rushMove); $("#rush").addEventListener("pointermove", rushMove);
+document.addEventListener("keydown", e => {
+  if (!rush.on || (e.key !== "ArrowLeft" && e.key !== "ArrowRight")) return;
+  e.preventDefault(); rushPlate(rush.x + (e.key === "ArrowLeft" ? -30 : 30));
+});
+$("#gRush").addEventListener("toggle", e => { if (!e.target.open) rushStop(true); });
+document.addEventListener("visibilitychange", () => { if (document.hidden) rushStop(true); });
+
+/* ---------- Cookie Swap ---------- */
+const TREATS = ["🍪","🧁","🍩","🍫","🍬","🍭","🥧","🍰"];
+const mem = { deck:[], up:[], lock:false, moves:0, found:0 };
+$("#memBest").textContent = ls.get(BEST + "mem") || "–";
+function memNew(){
+  Object.assign(mem, { deck:shuffle([...TREATS, ...TREATS]), up:[], lock:false, moves:0, found:0 });
+  $("#mgrid").innerHTML = mem.deck.map((_, i) => `<button type="button" class="mcard" data-i="${i}" data-s="down" aria-label="Card ${i + 1}, face down">🎁</button>`).join("");
+  $("#memMoves").textContent = 0; $("#memMsg").textContent = "";
+}
+$("#mgrid").addEventListener("click", e => {
+  const c = e.target.closest(".mcard"); if (!c || mem.lock || c.dataset.s !== "down") return;
+  const i = +c.dataset.i; c.dataset.s = "up"; c.textContent = mem.deck[i]; c.setAttribute("aria-label", `Card ${i + 1}: ${mem.deck[i]}`); mem.up.push(c);
+  if (mem.up.length < 2) return;
+  $("#memMoves").textContent = ++mem.moves;
+  const [a, b] = mem.up; mem.up = [];
+  if (mem.deck[+a.dataset.i] === mem.deck[+b.dataset.i]) {
+    a.dataset.s = b.dataset.s = "done";
+    if (++mem.found === TREATS.length) {
+      const best = +ls.get(BEST + "mem") || 0, isBest = !best || mem.moves < best;
+      if (isBest) { ls.set(BEST + "mem", String(mem.moves)); $("#memBest").textContent = mem.moves; }
+      $("#memMsg").textContent = `Tin emptied in ${mem.moves} flips. ${mem.moves <= 12 ? "Suspiciously good. Have you been in the cookies already?" : mem.moves <= 18 ? "Sharp. You may guard the dessert table." : "You got there. The cookies were patient."}${isBest ? " New personal best!" : ""}`;
+    }
+    return;
+  }
+  mem.lock = true;
+  setTimeout(() => { for (const x of [a, b]) { x.dataset.s = "down"; x.textContent = "🎁"; x.setAttribute("aria-label", `Card ${+x.dataset.i + 1}, face down`); } mem.lock = false; }, 800);
+});
+$("#memNew").addEventListener("click", memNew);
+memNew();
+
+/* ---------- The Bite Before Christmas ---------- */
+$("#libForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const w = {}; for (const i of $$("#libForm input")) { w[i.dataset.k] = `<b>${esc(clean(i.value, 24))}</b>`; }
+  const loud = w.noise.replace(/<b>(.*)<\/b>/, (_, s) => `<b>${s.toUpperCase()}</b>`);
+  $("#poem").innerHTML = [
+    "'Twas the bite before Christmas, and all through the house,",
+    `not a creature was stirring, except ${w.who}, ${w.verb} the ${w.food}.`,
+    "The table was set and the candles were lit,",
+    `with ${w.num} ${w.adj} dinner rolls ready to split.`,
+    `Then out in the kitchen there arose such a “${loud}!”`,
+    "that we all dropped our forks and abandoned our poise.",
+    `It was ${w.who} once again, wearing most of the ${w.food},`,
+    "who said, “Merry Christmas! I'm still in the mood.”"
+  ].join("<br>");
+  $("#poem").hidden = false; $("#poem").scrollIntoView({ behavior:"smooth", block:"nearest" });
+});
+
+/* first paint, before the store is ready, so the page isn't blank while it connects */
+renderAll();
+
+/* =====================================================================
+   Where the sign-ups live: Firebase, or a practice copy in memory
+   ===================================================================== */
+function practiceStore(){
+  const mem = { guests:new Map(), brings:new Map(), needs:new Map() }, L = { guests:[], brings:[], needs:[], auth:[] };
+  let host = false, n = 0;
+  const emit = k => L[k].forEach(cb => cb([...mem[k].values()]));
+  mem.guests.set("g1", { id:"g1", name:"Aunt Dot & Ray", status:"yes", size:2, owner:"x", created:1, score:23 });
+  mem.guests.set("g2", { id:"g2", name:"The Parkers", status:"maybe", size:4, owner:"y", created:2 });
+  mem.guests.set("g3", { id:"g3", name:"Grandpa Lou", status:"yes", size:1, owner:"z", created:3, score:9 });
+  mem.brings.set("b1", { id:"b1", need:"potatoes", what:"Scalloped potatoes", qty:"a 9x13 pan", cat:"potato", hh:"g1", name:"Aunt Dot & Ray", owner:"x", created:1 });
+  mem.brings.set("b2", { id:"b2", need:"dessert", what:"Pecan pie", qty:"", cat:"dessert", hh:"g3", name:"Grandpa Lou", owner:"z", created:2 });
+  mem.brings.set("b3", { id:"b3", need:"extra", what:"Board games", qty:"", cat:"other", hh:"g2", name:"The Parkers", owner:"y", created:3 });
+  return {
+    practice:true, uid:"practice-me", get isHost(){ return host },
+    onAuth(f){ L.auth.push(f); setTimeout(f, 0) },
+    onGuests(cb){ L.guests.push(cb); setTimeout(() => emit("guests"), 0) },
+    onBrings(cb){ L.brings.push(cb); setTimeout(() => emit("brings"), 0) },
+    onNeeds(cb){ L.needs.push(cb); setTimeout(() => emit("needs"), 0) },
+    async addGuest(d){ const id = "h" + (++n); mem.guests.set(id, { id, ...d, owner:"practice-me", created:Date.now() + n }); emit("guests"); return id },
+    async updateGuest(id, p){ mem.guests.set(id, { ...mem.guests.get(id), ...p }); emit("guests") },
+    async deleteGuest(id, bs = []){ bs.forEach(b => mem.brings.delete(b)); mem.guests.delete(id); emit("guests"); emit("brings") },
+    async addBring(d){ const id = "b" + (++n) + "p"; mem.brings.set(id, { id, ...d, owner:"practice-me", created:Date.now() + n }); emit("brings") },
+    async updateBring(id, p){ mem.brings.set(id, { ...mem.brings.get(id), ...p }); emit("brings") },
+    async deleteBring(id){ mem.brings.delete(id); emit("brings") },
+    async addNeed(d){ const id = "n" + (++n); mem.needs.set(id, { id, ...d, owner:"practice-me", created:Date.now() + n }); emit("needs") },
+    async deleteNeed(id, bs = []){ bs.forEach(b => mem.brings.delete(b)); mem.needs.delete(id); emit("needs"); emit("brings") },
+    async hostSignIn(){ host = true; L.auth.forEach(f => f()) },
+    async hostSignOut(){ host = false; L.auth.forEach(f => f()) }
+  };
+}
+async function liveStore(){
+  const V = "10.12.2";
+  const { initializeApp } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
+  const A = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`);
+  const F = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`);
+  const app = initializeApp(CONFIG.firebase), auth = A.getAuth(app), db = F.getFirestore(app);
+  const col = k => F.collection(db, CONFIG.cols[k]), ref = (k, id) => F.doc(db, CONFIG.cols[k], id);
+  const stamp = () => ({ created:F.serverTimestamp(), updated:F.serverTimestamp() });
+  const watch = (k, cb) => F.onSnapshot(col(k), s => cb(s.docs.map(d => ({ id:d.id, ...d.data() }))), listenFail);
+  let user = null; const authSubs = [];
+  // Nobody needs a login: each phone or browser quietly gets its own anonymous ID.
+  A.onAuthStateChanged(auth, u => { if (!u) { A.signInAnonymously(auth).catch(listenFail); return; } user = u; authSubs.forEach(f => f()); });
+  return {
+    get uid(){ return user?.uid ?? null },
+    // Signed in with Google = show the host tools. The Firestore rules decide who really is the host.
+    get isHost(){ return !!user && !user.isAnonymous },
+    onAuth(f){ authSubs.push(f); if (user) f() },
+    onGuests(cb){ watch("guests", cb) }, onBrings(cb){ watch("brings", cb) }, onNeeds(cb){ watch("needs", cb) },
+    async addGuest(d){ const r = F.doc(col("guests")); await F.setDoc(r, { ...d, owner:user.uid, ...stamp() }); return r.id },
+    updateGuest(id, p){ return F.updateDoc(ref("guests", id), { ...p, updated:F.serverTimestamp() }) },
+    deleteGuest(id, bs = []){ const b = F.writeBatch(db); bs.forEach(x => b.delete(ref("brings", x))); b.delete(ref("guests", id)); return b.commit() },
+    addBring(d){ return F.addDoc(col("brings"), { ...d, owner:user.uid, ...stamp() }) },
+    updateBring(id, p){ return F.updateDoc(ref("brings", id), { ...p, updated:F.serverTimestamp() }) },
+    deleteBring(id){ return F.deleteDoc(ref("brings", id)) },
+    addNeed(d){ return F.addDoc(col("needs"), { ...d, owner:user.uid, created:F.serverTimestamp() }) },
+    deleteNeed(id, bs = []){ const b = F.writeBatch(db); bs.forEach(x => b.delete(ref("brings", x))); b.delete(ref("needs", id)); return b.commit() },
+    async hostSignIn(){ const p = new A.GoogleAuthProvider(); try { await A.signInWithPopup(auth, p) } catch (e) { if (e.code === "auth/popup-blocked") return A.signInWithRedirect(auth, p); if (e.code !== "auth/popup-closed-by-user" && e.code !== "auth/cancelled-popup-request") throw e; } },
+    hostSignOut(){ return A.signOut(auth) }
+  };
+}
+
+// On your own computer the page opens as a practice copy; add ?live to use the real sheet.
+const practice = params.has("practice") || (onMyComputer && !params.has("live")) || !CONFIG.firebase.projectId;
+try {
+  store = practice ? practiceStore() : await liveStore();
+  if (practice) banner("Practice mode: nothing here is saved, and the pretend guests vanish when you reload.");
+} catch (e) {
+  console.error(e); store = practiceStore();
+  banner("Couldn't reach the sign-up sheet, so this is a practice copy. Nothing will be saved. Check your connection and reload.");
+}
+let subscribed = false;
+store.onAuth(() => {
+  if (!subscribed) {
+    subscribed = true;
+    store.onGuests(list => { guests = list; renderAll(); });
+    store.onBrings(list => { brings = list; renderSheet(); });
+    store.onNeeds(list => { extraNeeds = list; renderSheet(); });
+  }
+  renderAll();
+});
+</script>
+</body>
+</html>
